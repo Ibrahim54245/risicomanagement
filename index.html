@@ -4,208 +4,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Risicomanagement bij Hogeschool Rotterdam</title>
+    <meta name="description" content="Interactief risicomanagement dashboard">
+    <title>Risicomanagement Dashboard</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
 </head>
+
 <body>
 
+<!-- HEADER -->
+
 <header class="header">
-    <div class="logo">HR</div>
-    <h1><span>Risicomanagement</span> bij Hogeschool Rotterdam</h1>
+    <div class="logo">RM</div>
+    <h1>Risk <span>Management</span></h1>
 </header>
+
+<!-- CITY SKYLINE -->
 
 <div class="skyline">
     <div class="city">
-        <span class="bridge">╱╲╱╲</span>
-        <span class="building b1"></span>
-        <span class="building b2"></span>
-        <span class="building b3"></span>
-        <span class="arch">◠</span>
-        <span class="building b4"></span>
-        <span class="building b5"></span>
-        <span class="building b6"></span>
-        <span class="building b7"></span>
-        <span class="building b8"></span>
-        <span class="building b9"></span>
+        <div class="building b1"></div>
+        <div class="building b2"></div>
+        <div class="building b3"></div>
+        <div class="building b4"></div>
+        <div class="arch">⌒</div>
+        <div class="building b5"></div>
+        <div class="building b6"></div>
+        <div class="bridge">⌁</div>
+        <div class="building b7"></div>
+        <div class="building b8"></div>
+        <div class="building b9"></div>
     </div>
 </div>
 
+<!-- HERO -->
+
+
+<!-- MAIN CONTENT -->
+
 <main class="content">
 
-    <!-- TOP ROW -->
-    <section class="top-grid">
+    <!-- TOP THREE MODELS -->
 
-        <!-- THREE LINES -->
-        <div class="section">
-            <h2 class="red-heading">Three lines</h2>
+    <div class="top-grid">
+
+        <!-- THREE LINES MODEL -->
+
+        <section class="section">
+            <h2 class="red-heading">
+                Three Lines Model
+                <button class="info" data-info="management">i</button>
+            </h2>
 
             <div class="circle-model">
+
                 <div class="outer-ring">
-                    <span class="ring-label top">Faciliteren</span>
-                    <span class="ring-label left">Rapporteren</span>
-                    <span class="ring-label right">Adviseren</span>
-                    <span class="ring-label bottom">Onderzoeken</span>
+
+                    <span class="ring-label top">GOVERNANCE</span>
+                    <span class="ring-label left">BESTUUR</span>
+                    <span class="ring-label right">TOEZICHT</span>
+                    <span class="ring-label bottom">ORGANISATIE</span>
 
                     <div class="middle-ring">
-                        <span class="line-label first">Eerste lijn</span>
-                        <span class="line-label second">Tweede lijn</span>
-                        <span class="line-label third">Derde lijn</span>
+
+                        <span class="line-label first">DERDE LIJN</span>
+                        <span class="line-label second">EERSTE LIJN</span>
+                        <span class="line-label third">TWEEDE LIJN</span>
 
                         <div class="inner-ring">
-                            <div class="cycle plan">PLAN</div>
-                            <div class="cycle do">DO</div>
-                            <div class="cycle check">CHECK</div>
-                            <div class="cycle act">ACT</div>
 
                             <div class="target">
                                 <span>◎</span>
-                                <strong>Doelstelling</strong>
+                                <strong>Doelstellingen</strong>
                             </div>
+
+                            <span class="cycle plan">PLAN</span>
+                            <span class="cycle do">DO</span>
+                            <span class="cycle check">CHECK</span>
+                            <span class="cycle act">ACT</span>
+
                         </div>
                     </div>
                 </div>
             </div>
 
-            <p class="small-caption">Audit en aanvullende assurance</p>
-        </div>
+            <p class="small-caption">
+                Samenwerking, toezicht en risicobeheersing.
+            </p>
+        </section>
 
-        <!-- COSO -->
-        <div class="section">
-            <h2 class="red-heading">Coso ERM <button class="info" data-info="coso">i</button></h2>
+
+        <!-- COSO ERM -->
+
+        <section class="section">
+
+            <h2 class="red-heading">
+                COSO ERM
+                <button class="info" data-info="coso">i</button>
+            </h2>
 
             <div class="coso-grid">
-                <div class="coso-item">
-                    <div class="coso-icon orange">♟</div>
+
+                <div class="coso-item" data-info="governance">
+                    <div class="coso-icon purple">♟</div>
                     <p>Governance<br>en cultuur</p>
                     <button class="info" data-info="governance">i</button>
                 </div>
 
-                <div class="coso-item">
-                    <div class="coso-icon blue">⚙</div>
+                <div class="coso-item" data-info="strategy">
+                    <div class="coso-icon blue">◎</div>
                     <p>Strategie en<br>doelstelling</p>
                     <button class="info" data-info="strategy">i</button>
                 </div>
 
-                <div class="coso-item">
-                    <div class="coso-icon green">⌕</div>
+                <div class="coso-item" data-info="performance">
+                    <div class="coso-icon green">↗</div>
                     <p>Prestatie-<br>management</p>
                     <button class="info" data-info="performance">i</button>
                 </div>
 
-                <div class="coso-item">
-                    <div class="coso-icon purple">▤</div>
+                <div class="coso-item" data-info="review">
+                    <div class="coso-icon orange">⟳</div>
                     <p>Review en<br>herziening</p>
                     <button class="info" data-info="review">i</button>
                 </div>
 
-                <div class="coso-item">
-                    <div class="coso-icon red">▥</div>
-                    <p>Informatie,<br>communicatie<br>en rapportage</p>
+                <div class="coso-item" data-info="information">
+                    <div class="coso-icon red">▤</div>
+                    <p>Informatie en<br>communicatie</p>
                     <button class="info" data-info="information">i</button>
                 </div>
-            </div>
-        </div>
 
-        <!-- DOELREALISATIE -->
-        <div class="section">
-            <h2 class="red-heading">Doelrealisatie</h2>
-
-            <div class="pyramid-area">
-                <div class="side-label raad">Raad van<br>Toezicht</div>
-                <div class="side-label college">College<br>van Bestuur</div>
-
-                <div class="pyramid">
-                    <div class="level strategic">Strategisch</div>
-                    <div class="level tactical">Tactisch</div>
-                    <div class="level operational">Operationeel</div>
+                <div class="coso-item" data-info="management">
+                    <div class="coso-icon blue">⚙</div>
+                    <p>Risico's en<br>kansen</p>
+                    <button class="info" data-info="management">i</button>
                 </div>
 
-                <div class="side-label directie">Directie</div>
             </div>
-        </div>
+        </section>
 
-    </section>
 
-    <!-- BOTTOM PROCESS -->
+        <!-- MANAGEMENT PYRAMID -->
+
+        <section class="section">
+
+            <h2 class="red-heading">
+                Managementniveaus
+            </h2>
+
+            <div class="pyramid-area">
+
+                <div class="pyramid">
+
+                    <div class="level strategic"
+                         data-info="strategic">
+                        Strategisch
+                    </div>
+
+                    <div class="level tactical"
+                         data-info="tactical">
+                        Tactisch
+                    </div>
+
+                    <div class="level operational"
+                         data-info="operational">
+                        Operationeel
+                    </div>
+
+                </div>
+
+                <div class="side-label raad"
+                     data-info="strategic">
+                    Raad van<br>toezicht
+                </div>
+
+                <div class="side-label college"
+                     data-info="tactical">
+                    College<br>van bestuur
+                </div>
+
+                <div class="side-label directie"
+                     data-info="operational">
+                    Directie
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- RISK MANAGEMENT PROCESS -->
+
     <section class="process-section">
+
         <h2 class="red-heading process-heading">
-            Managen van risico's en kansen
+            Risicomanagementproces
             <button class="info" data-info="management">i</button>
         </h2>
 
         <div class="process">
-            <div class="process-target start-target">
+
+            <svg class="process-line"
+                 viewBox="0 0 1000 240"
+                 preserveAspectRatio="none">
+
+                <path
+                    d="M 60 125
+                       C 160 15, 250 15, 330 125
+                       S 490 235, 570 125
+                       S 730 15, 810 125
+                       S 920 220, 960 125"
+                    fill="none"
+                    stroke="#25b6c4"
+                    stroke-width="4"
+                    stroke-dasharray="10 8"
+                    stroke-linecap="round"
+                />
+
+            </svg>
+
+            <!-- TARGET -->
+
+            <div class="process-target"
+                 data-info="management">
                 ◎
-                <span>Doelstelling<br>(beoogd)</span>
+                <span>Doelstelling</span>
             </div>
 
-            <div class="process-step step1">
-                <div class="risk-matrix"></div>
-                <button class="info" data-info="appetite">i</button>
-                <p>Risicobereidheid</p>
-            </div>
+            <!-- RISK SESSIONS -->
 
-            <div class="process-step step2">
-                <div class="people">♟ ♟ ♟ ♟</div>
-                <button class="info" data-info="sessions">i</button>
+            <div class="process-step"
+                 data-info="sessions">
+
+                <div class="people">♙</div>
                 <p>Risicosessies</p>
+
+                <button class="info"
+                        data-info="sessions">i</button>
             </div>
 
-            <div class="process-step step3">
+            <!-- IDENTIFICATION -->
+
+            <div class="process-step"
+                 data-info="identification">
+
                 <div class="magnify">⌕</div>
-                <button class="info" data-info="identification">i</button>
-                <p>Risico-identificatie</p>
+                <p>Risico-<br>identificatie</p>
+
+                <button class="info"
+                        data-info="identification">i</button>
             </div>
 
-            <div class="process-step step4">
+            <!-- ANALYSIS -->
+
+            <div class="process-step"
+                 data-info="analysis">
+
                 <div class="risk-matrix"></div>
-                <button class="info" data-info="analysis">i</button>
                 <p>Risicoanalyse</p>
+
+                <button class="info"
+                        data-info="analysis">i</button>
             </div>
 
-            <div class="process-step step5">
-                <div class="controls">☷</div>
-                <button class="info" data-info="control">i</button>
+            <!-- CONTROL -->
+
+            <div class="process-step"
+                 data-info="control">
+
+                <div class="controls">⚙</div>
                 <p>Beheersen</p>
+
+                <button class="info"
+                        data-info="control">i</button>
             </div>
 
-            <div class="process-step step6">
-                <div class="risk-matrix"></div>
-                <button class="info" data-info="reaction">i</button>
+            <!-- REACTION -->
+
+            <div class="process-step"
+                 data-info="reaction">
+
+                <div class="monitor">▣</div>
                 <p>Risicoreactie</p>
+
+                <button class="info"
+                        data-info="reaction">i</button>
             </div>
 
-            <div class="process-step step7">
-                <div class="monitor">◉</div>
-                <p>Monitoren</p>
-            </div>
-
-            <div class="process-target end-target">
-                ◎
-                <span>Doelstelling<br>(realisatie)</span>
-            </div>
         </div>
 
-        <svg class="process-line" viewBox="0 0 1200 240" preserveAspectRatio="none">
-            <path d="M 0 40 H 130 Q 150 40 150 65 V 175 Q 150 200 175 200 H 315 Q 340 200 340 175 V 55 Q 340 30 365 30 H 485 Q 510 30 510 55 V 175 Q 510 200 535 200 H 650 Q 675 200 675 175 V 125 Q 675 100 700 100 H 815 Q 840 100 840 125 V 190 Q 840 215 865 215 H 1000 Q 1025 215 1025 190 V 65 Q 1025 40 1050 40 H 1200"
-                fill="none" stroke="white" stroke-width="12" stroke-linecap="round"/>
-        </svg>
     </section>
 
 </main>
 
-<div id="infoModal" class="modal">
+
+<!-- INFORMATION MODAL -->
+
+<div class="modal"
+     id="infoModal"
+     role="dialog"
+     aria-modal="true"
+     aria-hidden="true"
+     aria-labelledby="modalTitle">
+
     <div class="modal-content">
-        <button id="closeModal" class="close">&times;</button>
-        <h2 id="modalTitle"></h2>
-        <p id="modalText"></p>
+
+        <button class="close"
+                id="closeModal"
+                aria-label="Sluiten">
+            &times;
+        </button>
+
+        <h2 id="modalTitle">Onderwerp</h2>
+
+        <p id="modalText">
+            Hier verschijnt de uitleg van het geselecteerde onderwerp.
+        </p>
+
     </div>
+
 </div>
 
+
+<!-- FOOTER -->
+
 <footer>
-    Risicomanagement bij Hogeschool Rotterdam
+    <p>Risk Management Dashboard</p>
+    <p>Inzicht in risico's. Grip op de toekomst.</p>
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
 
 </body>
 </html>
