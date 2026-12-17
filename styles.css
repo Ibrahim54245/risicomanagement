@@ -1,4 +1,3 @@
-
 /* =========================================
    PREMIUM WEBSITE REDESIGN
    Modern • Elegant • Responsive
@@ -1090,3 +1089,266 @@ body.dark-mode {
     }
 }
 
+
+/* =========================================
+   BCM – Business Continuity Management
+========================================= */
+
+.bcm-banner {
+    margin-top: 55px;
+    text-align: center;
+    background: linear-gradient(120deg, var(--navy), var(--deep));
+    color: white;
+    border-radius: var(--radius);
+    padding: 30px 20px;
+    box-shadow: var(--shadow);
+}
+
+.bcm-banner h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    letter-spacing: -.5px;
+}
+
+.bcm-banner p {
+    margin-top: 6px;
+    color: rgba(255,255,255,.8);
+    font-size: 15px;
+}
+
+.bcm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 27px;
+    margin-top: 27px;
+    align-items: stretch;
+}
+
+.bcm-grid .wide { grid-column: span 2; }
+
+.bcm-card {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(16,47,67,.055);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    min-width: 0;
+}
+
+.bcm-card > p.sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: -10px 0 22px;
+}
+
+/* clickable items */
+[data-info] { cursor: pointer; }
+[data-info]:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+/* ---------- BCM-kader ---------- */
+
+.kader-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.kader-block {
+    background: linear-gradient(145deg, #0f2a5c, #17233c);
+    color: white;
+    border-radius: 14px;
+    padding: 18px 10px;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: var(--soft-shadow);
+}
+
+.kader-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(16,47,67,.25);
+}
+
+.kader-block .nr {
+    display: block;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.kader-block .icon { display: block; font-size: 30px; margin: 6px 0; }
+.kader-block strong { font-size: 13px; line-height: 1.3; display: block; }
+
+/* ---------- Herstelcurve ---------- */
+
+.curve-wrap svg { width: 100%; height: auto; display: block; }
+.curve-wrap text { font-family: 'DM Sans', sans-serif; font-size: 12px; fill: var(--navy); }
+.curve-wrap .marker { cursor: pointer; }
+.curve-wrap .marker:hover rect { fill: #e8f7f8; }
+
+/* ---------- PDCA-cyclus ---------- */
+
+.pdca {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    grid-template-rows: auto 30px auto 30px auto;
+    align-items: center;
+    justify-items: center;
+    gap: 6px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.pdca-box {
+    width: 100%;
+    background: white;
+    border: 2px solid var(--deep);
+    border-radius: 12px;
+    padding: 12px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+
+.pdca-box:hover { transform: translateY(-4px); background: var(--deep); color: white; }
+.pdca-box small { display: block; font-weight: 500; opacity: .7; }
+
+.pdca-arrow { font-size: 26px; color: var(--cyan); }
+
+.pdca-center {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--deep);
+    background: white;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pdca-center div {
+    display: grid;
+    place-items: center;
+    padding: 6px 14px;
+    transition: background .25s ease, color .25s ease;
+}
+
+.pdca-center div:first-child { border-bottom: 2px solid var(--deep); }
+.pdca-center div:hover { background: var(--deep); color: white; }
+
+/* ---------- BCM-levenscyclus ---------- */
+
+.lifecycle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.life-step { width: 120px; text-align: center; transition: transform .25s ease; }
+.life-step:hover { transform: translateY(-6px); }
+
+.life-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    background: white;
+    border: 5px solid var(--cyan);
+    box-shadow: var(--soft-shadow);
+}
+
+.life-step:nth-child(3n+2) .life-icon { border-color: var(--green); }
+.life-step:nth-child(3n) .life-icon { border-color: var(--gold); }
+.life-step p { font-size: 12px; font-weight: 700; color: var(--navy); }
+
+/* ---------- BIA-proces ---------- */
+
+.bia-prereq {
+    display: inline-block;
+    text-align: left;
+    background: #f1f7fa;
+    border-left: 4px solid var(--pink);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.bia-prereq ul { margin: 6px 0 0 18px; }
+
+.bia-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    counter-reset: bia;
+}
+
+.bia-step {
+    position: relative;
+    background: white;
+    border: 1px solid rgba(16,47,67,.1);
+    border-radius: 14px;
+    padding: 16px 12px 14px;
+    text-align: left;
+    box-shadow: var(--soft-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.bia-step:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(16,47,67,.15); }
+
+.bia-step .nr {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--pink);
+}
+
+.bia-step h3 { font-size: 13px; margin: 4px 0; color: var(--navy); }
+.bia-step small { color: var(--muted); font-size: 11px; }
+
+.bia-step.review { border-style: dashed; }
+.bia-step.result { background: linear-gradient(145deg, var(--deep), var(--navy)); }
+.bia-step.result h3, .bia-step.result small, .bia-step.result .nr { color: white; }
+
+/* ---------- Donkere modus ---------- */
+
+.dark-mode .bcm-card,
+.js-dark .bcm-card { background: #1b2c3b; border-color: rgba(255,255,255,.07); }
+
+.dark-mode .bcm-card h2, .js-dark .bcm-card h2 { color: white; }
+.dark-mode .curve-wrap text, .js-dark .curve-wrap text,
+.dark-mode .life-step p, .js-dark .life-step p,
+.dark-mode .bia-step h3, .js-dark .bia-step h3 { fill: #edf5fa; color: #edf5fa; }
+
+.dark-mode .bia-step, .dark-mode .life-icon, .dark-mode .pdca-box, .dark-mode .pdca-center,
+.js-dark .bia-step, .js-dark .life-icon, .js-dark .pdca-box, .js-dark .pdca-center {
+    background: #293d4d; color: #edf5fa; border-color: #3a5264;
+}
+
+.dark-mode .bia-prereq, .js-dark .bia-prereq { background: #293d4d; color: #edf5fa; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1050px) {
+    .bcm-grid { grid-template-columns: 1fr; }
+    .bcm-grid .wide { grid-column: auto; }
+    .bia-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+    .kader-grid { grid-template-columns: repeat(2, 1fr); }
+    .bia-grid { grid-template-columns: 1fr; }
+    .pdca { grid-template-columns: 1fr 24px 1fr 24px 1fr; }
+    .pdca-center { width: 110px; height: 110px; font-size: 9px; }
+    .pdca-box { font-size: 10px; padding: 8px 4px; }
+}
+
+/* SVG-elementen niet laten verspringen bij hover */
+svg .js-interactive:hover { transform: none; }
