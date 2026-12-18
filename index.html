@@ -1,224 +1,279 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BCM Overzicht – Business Continuity Management</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Continuity Management – Hogeschool Rotterdam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="page-header">
-        <span class="page-kicker">Hogeschool Rotterdam • ISO 22301 &amp; ISO/TS 22331</span>
-        <h1>Business Continuity Management (BCM)</h1>
-        <p class="page-subtitle">
-            Verken het BCM-kader, de herstelcurve, de PDCA-cyclus, de levenscyclus en het BIA-proces.
-            Klik op een onderdeel om de uitleg te openen of gebruik de werkbalk rechtsonder.
-        </p>
+
+<main class="container">
+
+    <!-- BANNER -->
+    <header class="bcm-banner">
+        <span class="eyebrow">Hogeschool Rotterdam · ISO 22301 &amp; ISO/TS 22331</span>
+        <h1>Business Continuity Management bij Hogeschool Rotterdam</h1>
+        <p>Interactief overzicht van governance, beleid, de herstelcurve, het PDCA-proces, de levenscyclus en de Business Impact Analyse (BIA). Klik op een onderdeel voor uitleg.</p>
     </header>
 
-    <main>
-        <!-- HERSTELCURVE GRAFIEK -->
-        <section class="bcm-card curve-card" aria-labelledby="curveHeading">
-            <div class="curve-header">
-                <div>
-                    <span class="curve-kicker">BCM-principes • Herstelcurve</span>
-                    <h2 id="curveHeading">Herstelcurve &amp; herstelvensters</h2>
-                </div>
-                <div class="curve-legend" aria-label="Legenda">
-                    <span class="legend-item"><i class="dot dot-rpo"></i>RPO (Gegevens)</span>
-                    <span class="legend-item"><i class="dot dot-disruption"></i>Verstoring</span>
-                    <span class="legend-item"><i class="dot dot-rto"></i>RTO (Beoogd)</span>
-                    <span class="legend-item"><i class="dot dot-mtpd"></i>MTPD (Noodzakelijk)</span>
+    <!-- 1. THREE LINES & GRCA-KADER -->
+    <section class="bcm-card">
+        <h2>Governance: Three Lines &amp; GRCA-kader</h2>
+        <p class="sub">Verantwoordelijkheden en bestuurlijke verankering binnen Hogeschool Rotterdam.</p>
+        <div class="two-col">
+            <div class="gov-box" data-info="three_lines">
+                <h3>Three Lines Model</h3>
+                <p>Verdeling van eigenaarschap, kaderstelling en onafhankelijke zekerheid over drie verdedigingslinies.</p>
+                <div class="rings">
+                    <span class="ring-pill" style="background:#087e91;">1e lijn: Uitvoering &amp; Lijn</span>
+                    <span class="ring-pill" style="background:#2864d7;">2e lijn: Risk &amp; BCM-advies</span>
+                    <span class="ring-pill" style="background:#e83c70;">3e lijn: Interne Audit</span>
                 </div>
             </div>
-
-            <div class="curve-stage" id="curveStage">
-                <svg class="curve-svg" viewBox="0 0 900 380" role="img" aria-label="Herstelcurve met herstelpunt RPO, verstoring, herstel beoogd en herstel noodzakelijk">
-                    <defs>
-                        <linearGradient id="serviceGrad" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#25b6c4" />
-                            <stop offset="28%" stop-color="#25b6c4" />
-                            <stop offset="32%" stop-color="#e83c70" />
-                            <stop offset="56%" stop-color="#f4b942" />
-                            <stop offset="78%" stop-color="#60b77a" />
-                            <stop offset="100%" stop-color="#25b6c4" />
-                        </linearGradient>
-
-                        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#25b6c4" stop-opacity="0.22" />
-                            <stop offset="100%" stop-color="#25b6c4" stop-opacity="0.01" />
-                        </linearGradient>
-
-                        <linearGradient id="dangerZoneFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#e83c70" stop-opacity="0.16" />
-                            <stop offset="100%" stop-color="#e83c70" stop-opacity="0.02" />
-                        </linearGradient>
-
-                        <pattern id="gridPattern" width="60" height="50" patternUnits="userSpaceOnUse">
-                            <path d="M 60 0 L 0 0 0 50" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
-                        </pattern>
-                    </defs>
-
-                    <!-- Grid achtergrond -->
-                    <rect x="70" y="28" width="790" height="270" fill="url(#gridPattern)" />
-
-                    <!-- MTPD gevarenzone rechts -->
-                    <rect class="mtpd-zone" x="675" y="28" width="185" height="270" fill="url(#dangerZoneFill)" />
-                    <line class="mtpd-limit-line" x1="675" y1="28" x2="675" y2="298" stroke="#e83c70" stroke-width="2" stroke-dasharray="6 6" />
-                    <text class="svg-zone-label" x="768" y="52" text-anchor="middle">ONACCEPTABELE SCHADE</text>
-
-                    <!-- Minimumniveau herstel-lijn -->
-                    <line class="min-level-line" x1="70" y1="115" x2="860" y2="115" stroke="#60b77a" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <text class="svg-axis-note" x="854" y="108" text-anchor="end">Minimumniveau dienstverlening</text>
-
-                    <!-- Assen -->
-                    <line class="axis-line" x1="70" y1="28" x2="70" y2="298" />
-                    <line class="axis-line" x1="70" y1="298" x2="860" y2="298" />
-
-                    <!-- Y-as labels -->
-                    <text class="svg-axis-label" x="58" y="66" text-anchor="end">100%</text>
-                    <text class="svg-axis-label" x="58" y="119" text-anchor="end">Min.</text>
-                    <text class="svg-axis-label" x="58" y="205" text-anchor="end">50%</text>
-                    <text class="svg-axis-label" x="58" y="294" text-anchor="end">0%</text>
-
-                    <!-- X-as en Y-as titels -->
-                    <text class="svg-axis-title" x="465" y="344" text-anchor="middle">Tijd (t) →</text>
-                    <text class="svg-axis-title-y" x="22" y="163" text-anchor="middle" transform="rotate(-90 22 163)">Dienstverlening / Kwaliteit</text>
-
-                    <!-- RPO venster -->
-                    <rect class="rpo-window" x="155" y="62" width="115" height="236" rx="6" />
-                    <text class="svg-rpo-label" x="212" y="282" text-anchor="middle">RPO-venster</text>
-
-                    <!-- Oppervlakte onder de curve -->
-                    <path class="curve-area"
-                          d="M 70 62 L 270 62 L 295 278 L 485 278 C 535 165, 585 122, 650 115 L 860 115 L 860 298 L 70 298 Z"
-                          fill="url(#areaFill)" />
-
-                    <!-- Hoofd-herstelcurve -->
-                    <path class="curve-line"
-                          d="M 70 62 L 270 62 L 295 278 L 485 278 C 535 165, 585 122, 650 115 L 860 115"
-                          fill="none"
-                          stroke="url(#serviceGrad)"
-                          stroke-width="4.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round" />
-
-                    <!-- Verticale markeringslijnen -->
-                    <line class="marker-guide" x1="155" y1="62" x2="155" y2="298" />
-                    <line class="marker-guide" x1="270" y1="62" x2="270" y2="298" />
-                    <line class="marker-guide" x1="565" y1="115" x2="565" y2="298" />
-                    <line class="marker-guide" x1="675" y1="28" x2="675" y2="298" />
-
-                    <!-- Klikbare knooppunten -->
-                    <g class="curve-node" data-info="herstelpunt" transform="translate(155, 62)">
-                        <circle class="node-ring" r="14" />
-                        <circle class="node-dot dot-rpo" r="7" />
-                        <g class="node-tag" transform="translate(0, -24)">
-                            <rect x="-56" y="-22" width="112" height="22" rx="11" />
-                            <text y="-7" text-anchor="middle">Herstelpunt (RPO)</text>
-                        </g>
-                    </g>
-
-                    <g class="curve-node" data-info="verstoring" transform="translate(270, 62)">
-                        <circle class="node-ring" r="14" />
-                        <circle class="node-dot dot-disruption" r="7" />
-                        <g class="node-tag" transform="translate(0, -24)">
-                            <rect x="-46" y="-22" width="92" height="22" rx="11" />
-                            <text y="-7" text-anchor="middle">Verstoring</text>
-                        </g>
-                    </g>
-
-                    <g class="curve-node" data-info="beoogd" transform="translate(565, 134)">
-                        <circle class="node-ring" r="14" />
-                        <circle class="node-dot dot-rto" r="7" />
-                        <g class="node-tag" transform="translate(0, -24)">
-                            <rect x="-58" y="-22" width="116" height="22" rx="11" />
-                            <text y="-7" text-anchor="middle">Herstel beoogd</text>
-                        </g>
-                    </g>
-
-                    <g class="curve-node" data-info="noodzakelijk" transform="translate(675, 115)">
-                        <circle class="node-ring" r="14" />
-                        <circle class="node-dot dot-mtpd" r="7" />
-                        <g class="node-tag" transform="translate(0, -24)">
-                            <rect x="-68" y="-22" width="136" height="22" rx="11" />
-                            <text y="-7" text-anchor="middle">Herstel noodzakelijk</text>
-                        </g>
-                    </g>
-                </svg>
+            <div class="gov-box" data-info="grca_kader">
+                <h3>GRCA-kader (Governance, Risk, Compliance &amp; Audit)</h3>
+                <p>Van strategische vaststelling door het bestuur tot operationele uitvoering.</p>
+                <div class="pyramid">
+                    <div style="width:55%; background:#e83c70;">Strategisch – Bestuur (CvB)</div>
+                    <div style="width:78%; background:#25b6c4;">Tactisch – Directie &amp; Kaderstelling</div>
+                    <div style="width:100%; background:#102f43;">Operationeel – Uitvoering &amp; Monitoring</div>
+                </div>
             </div>
-        </section>
-
-        <div class="bcm-grid">
-            <!-- BCM-KADER -->
-            <section class="bcm-card">
-                <h2>BCM-kader</h2>
-                <div class="item-list">
-                    <div class="item-chip" data-info="beleid">1. Beleid</div>
-                    <div class="item-chip" data-info="bia">2. Business Impact Analyse</div>
-                    <div class="item-chip" data-info="businesscase">3. Businesscase en batenlogica</div>
-                    <div class="item-chip" data-info="maatregelen">4. Stelsel van maatregelen</div>
-                    <div class="item-chip" data-info="testen">5. Testen, onderhoud en kwaliteit</div>
-                </div>
-            </section>
-
-            <!-- PDCA ISO 22301 HOOFDSTUK 8 -->
-            <section class="bcm-card">
-                <h2>PDCA (ISO 22301, H8)</h2>
-                <div class="item-list">
-                    <div class="item-chip" data-info="p81">8.1 Operationele planning en beheersing</div>
-                    <div class="item-chip" data-info="p82">8.2 Bedrijfsimpactanalyse</div>
-                    <div class="item-chip" data-info="p83">8.3 Strategieën en oplossingen</div>
-                    <div class="item-chip" data-info="p84">8.4 Plannen en procedures</div>
-                    <div class="item-chip" data-info="p85">8.5 Oefenprogramma</div>
-                    <div class="item-chip" data-info="p86">8.6 Evaluatie van documentatie en capaciteiten</div>
-                </div>
-            </section>
-
-            <!-- LEVENSCYCLUS -->
-            <section class="bcm-card">
-                <h2>BCM-levenscyclus</h2>
-                <div class="item-list">
-                    <div class="item-chip" data-info="life_governance">BCM-governance</div>
-                    <div class="item-chip" data-info="life_bia">Business Impact Analyse</div>
-                    <div class="item-chip" data-info="life_strategies">Continuïteitsstrategieën</div>
-                    <div class="item-chip" data-info="life_plans">Continuïteitsplannen</div>
-                    <div class="item-chip" data-info="life_testing">Testen en oefenen</div>
-                    <div class="item-chip" data-info="life_improvement">Continu verbeteren</div>
-                </div>
-            </section>
-
-            <!-- BIA-PROCES (ISO/TS 22331) -->
-            <section class="bcm-card">
-                <h2>BIA-proces (ISO/TS 22331)</h2>
-                <div class="bia-list">
-                    <div class="bia-step" data-info="bia_prereq">Randvoorwaarden (clausule 4)</div>
-                    <div class="bia-step" data-info="bia1">01 – BIA plannen (5.2)</div>
-                    <div class="bia-step" data-info="bia2">02 – Aanpak vaststellen (5.3)</div>
-                    <div class="bia-step" data-info="bia3">03 – Prioriteiten van het topmanagement (5.4)</div>
-                    <div class="bia-step" data-info="bia4">04 – Geprioriteerde activiteiten bepalen (5.5)</div>
-                    <div class="bia-step" data-info="bia5">05 – Middelen en afhankelijkheden (5.6)</div>
-                    <div class="bia-step" data-info="bia6">06 – Resultaten analyseren en consolideren (5.7)</div>
-                    <div class="bia-step" data-info="bia7">07 – Goedkeuring door het topmanagement (5.8)</div>
-                    <div class="bia-step" data-info="bia_review">BIA evalueren (clausule 6)</div>
-                    <div class="bia-step" data-info="bia_result">Keuze van continuïteitsstrategieën</div>
-                </div>
-            </section>
         </div>
-    </main>
+    </section>
 
-    <!-- UITLEGVENSTER (MODAL) -->
-    <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-        <div class="modal-content">
-            <button type="button" id="closeModal" class="modal-close" aria-label="Sluiten">✕</button>
-            <h3 id="modalTitle"></h3>
-            <p id="modalText"></p>
+    <!-- 2. BCM-KADER -->
+    <section class="bcm-card">
+        <h2>BCM-kader (Beleid &amp; Bouwstenen)</h2>
+        <p class="sub">De samenhangende onderdelen waarmee Hogeschool Rotterdam bedrijfscontinuïteit inricht en borgt.</p>
+        <div class="kader-grid">
+            <div class="kader-block" data-info="beleid">
+                <span class="num">Onderdeel 1</span>
+                <strong>Beleid</strong>
+                <span>Reikwijdte, doelen, rollen en verantwoordelijkheden.</span>
+            </div>
+            <div class="kader-block" data-info="bia">
+                <span class="num">Onderdeel 2</span>
+                <strong>Business Impact Analyse</strong>
+                <span>Kritieke processen, impact in de tijd en benodigde middelen.</span>
+            </div>
+            <div class="kader-block" data-info="risicoanalyse">
+                <span class="num">Analyse</span>
+                <strong>Risico-inventarisatie en -analyse</strong>
+                <span>Dreigingen, kans en gevolgen van verstoringen beoordelen.</span>
+            </div>
+            <div class="kader-block" data-info="businesscase">
+                <span class="num">Onderdeel 3</span>
+                <strong>Businesscase en batenlogica</strong>
+                <span>Kosten versus opbrengsten van continuïteitsmaatregelen.</span>
+            </div>
+            <div class="kader-block" data-info="maatregelen">
+                <span class="num">Onderdeel 4</span>
+                <strong>Stelsel van maatregelen</strong>
+                <span>Preventieve en herstelmaatregelen, plannen en procedures.</span>
+            </div>
+            <div class="kader-block" data-info="testen">
+                <span class="num">Onderdeel 5</span>
+                <strong>Testen, onderhoud en kwaliteit</strong>
+                <span>Oefenen, evalueren en structureel verbeteren van plannen.</span>
+            </div>
         </div>
+    </section>
+
+    <!-- 3. BCM-PRINCIPES (HERSTELCURVE) -->
+    <section class="bcm-card">
+        <h2>BCM-principes (Herstelcurve)</h2>
+        <p class="sub">Verloop van bedrijfsactiviteiten vóór, tijdens en na een verstoring. Klik op de begrippen of gebruik de schuifbalk.</p>
+
+        <div class="curve-pills">
+            <button type="button" class="curve-pill" data-info="herstelpunt">Herstelpunt (RPO)</button>
+            <button type="button" class="curve-pill" data-info="verstoring">Verstoring</button>
+            <button type="button" class="curve-pill" data-info="beoogd">Herstel beoogd (RTO)</button>
+            <button type="button" class="curve-pill" data-info="noodzakelijk">Herstel noodzakelijk (MTPD)</button>
+        </div>
+
+        <div class="curve-wrap">
+            <svg viewBox="0 0 760 290" role="img" aria-label="Herstelcurve met RPO, Verstoring, Herstel beoogd en Herstel noodzakelijk">
+                <!-- Assen -->
+                <line x1="60" y1="30" x2="60" y2="250" stroke="#78909c" stroke-width="2" />
+                <line x1="60" y1="250" x2="720" y2="250" stroke="#78909c" stroke-width="2" />
+                <text x="16" y="42" fill="#78909c" font-size="12" font-weight="700">100%</text>
+                <text x="28" y="254" fill="#78909c" font-size="12" font-weight="700">0%</text>
+                <text x="690" y="272" fill="#78909c" font-size="12" font-weight="700">Tijd →</text>
+
+                <!-- Referentielijnen -->
+                <line x1="175" y1="40" x2="175" y2="250" stroke="#25b6c4" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line x1="250" y1="40" x2="250" y2="250" stroke="#e83c70" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line x1="460" y1="40" x2="460" y2="250" stroke="#087e91" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line x1="620" y1="40" x2="620" y2="250" stroke="#f4b942" stroke-width="1.5" stroke-dasharray="5 5" />
+
+                <!-- Labels -->
+                <text x="175" y="28" text-anchor="middle" fill="#087e91" font-size="11" font-weight="700">Herstelpunt (RPO)</text>
+                <text x="250" y="28" text-anchor="middle" fill="#e83c70" font-size="11" font-weight="700">Verstoring</text>
+                <text x="460" y="28" text-anchor="middle" fill="#087e91" font-size="11" font-weight="700">Herstel beoogd (RTO)</text>
+                <text x="620" y="28" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Herstel noodzakelijk</text>
+
+                <!-- Minimumniveau stippellijn -->
+                <line x1="60" y1="145" x2="710" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4" />
+                <text x="65" y="139" fill="#78909c" font-size="11">Minimumniveau</text>
+
+                <!-- Groene herstelcurve -->
+                <path d="M 60 75 L 250 75 L 270 225 Q 360 220 460 145 T 620 75 L 705 75"
+                      fill="none" stroke="#60b77a" stroke-width="4.5" stroke-linecap="round" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- 4. BCM-PROCES (PDCA - ISO 22301) -->
+    <section class="bcm-card">
+        <h2>BCM-proces (PDCA – ISO 22301, hoofdstuk 8)</h2>
+        <p class="sub">De kern van de plaat: continue uitvoering en verbetering van bedrijfscontinuïteit.</p>
+        <div class="pdca">
+            <div class="pdca-box" data-info="p81">
+                <span class="pdca-tag tag-plan">Plan</span>
+                <h3>8.1 Operationele planning en beheersing</h3>
+                <p>Processen plannen, implementeren en beheersen om aan BCM-eisen te voldoen.</p>
+            </div>
+            <div class="pdca-box" data-info="p82">
+                <span class="pdca-tag tag-plan">Plan</span>
+                <h3>8.2 Bedrijfsimpactanalyse en risicobeoordeling</h3>
+                <p>Kritieke activiteiten, hersteltijden en verstoringsrisico's vaststellen.</p>
+            </div>
+            <div class="pdca-box" data-info="p83">
+                <span class="pdca-tag tag-plan">Plan</span>
+                <h3>8.3 Strategieën en oplossingen</h3>
+                <p>Keuze van oplossingen om kritieke activiteiten te beschermen en hervatten.</p>
+            </div>
+            <div class="pdca-box" data-info="p84">
+                <span class="pdca-tag tag-do">Do</span>
+                <h3>8.4 Plannen en procedures</h3>
+                <p>Concrete respons- en herstelprocedures vastleggen voor verstoringen.</p>
+            </div>
+            <div class="pdca-box" data-info="p85">
+                <span class="pdca-tag tag-check">Check</span>
+                <h3>8.5 Oefenprogramma</h3>
+                <p>Testen en oefenen om aan te tonen dat plannen en rollen werken.</p>
+            </div>
+            <div class="pdca-box" data-info="p86">
+                <span class="pdca-tag tag-act">Act</span>
+                <h3>8.6 Evaluatie van documentatie en capaciteiten</h3>
+                <p>Evalueren van uitkomsten en doorvoeren van verbeteringen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BCM-LEVENSCYCLUS -->
+    <section class="bcm-card">
+        <h2>BCM-levenscyclus</h2>
+        <p class="sub">Doorlopende cyclus van analyse tot governance en verbetering.</p>
+        <div class="life-grid">
+            <div class="life-step" data-info="life_bia">
+                <div class="life-icon">1</div>
+                <strong>Business Impact Analysis</strong>
+            </div>
+            <div class="life-step" data-info="life_risk">
+                <div class="life-icon">2</div>
+                <strong>Risk Assessment</strong>
+            </div>
+            <div class="life-step" data-info="life_strategies">
+                <div class="life-icon">3</div>
+                <strong>Business Continuity Strategies</strong>
+            </div>
+            <div class="life-step" data-info="life_plans">
+                <div class="life-icon">4</div>
+                <strong>Business Continuity Plans</strong>
+            </div>
+            <div class="life-step" data-info="life_testing">
+                <div class="life-icon">5</div>
+                <strong>Testing and Exercises</strong>
+            </div>
+            <div class="life-step" data-info="life_improvement">
+                <div class="life-icon">6</div>
+                <strong>Continual Improvement</strong>
+            </div>
+            <div class="life-step" data-info="life_governance">
+                <div class="life-icon">7</div>
+                <strong>BC Governance</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BIA-PROCES (ISO/TS 22331) -->
+    <section class="bcm-card">
+        <h2>BIA-proces (Bepalen kritieke processen – ISO/TS 22331)</h2>
+        <p class="sub">Doorloop de stappen van het BIA-proces en vink af welke onderdelen je hebt bestudeerd.</p>
+
+        <div class="bia-extras">
+            <div class="bia-note" data-info="bia_prereq">
+                <strong>Randvoorwaarden (Clausule 4)</strong>
+                <span>Context, scope, rollen, verantwoordelijkheden en managementcommitment.</span>
+            </div>
+            <div class="bia-note" data-info="bia_review">
+                <strong>BIA evalueren (Clausule 6)</strong>
+                <span>Periodieke herbeoordeling of na grote organisatiewijzigingen.</span>
+            </div>
+            <div class="bia-note" data-info="bia_result">
+                <strong>Keuze van continuïteitsstrategieën</strong>
+                <span>Output van de BIA als input voor strategieën en oplossingen.</span>
+            </div>
+        </div>
+
+        <div class="bia-grid">
+            <div class="bia-step" data-info="bia1">
+                <span class="step-nr">01</span>
+                <strong>BIA plannen (5.2)</strong>
+                <small>Doelen, planning, betrokkenen en benodigde middelen bepalen.</small>
+            </div>
+            <div class="bia-step" data-info="bia2">
+                <span class="step-nr">02</span>
+                <strong>Aanpak vaststellen (5.3)</strong>
+                <small>Overeenstemming over de methode voor uitvoering van de BIA.</small>
+            </div>
+            <div class="bia-step" data-info="bia3">
+                <span class="step-nr">03</span>
+                <strong>Prioriteiten topmanagement (5.4)</strong>
+                <small>Prioritaire producten en diensten bepalen met het bestuur.</small>
+            </div>
+            <div class="bia-step" data-info="bia4">
+                <span class="step-nr">04</span>
+                <strong>Geprioriteerde activiteiten (5.5)</strong>
+                <small>Activiteiten en benodigde hersteltijden vaststellen.</small>
+            </div>
+            <div class="bia-step" data-info="bia5">
+                <span class="step-nr">05</span>
+                <strong>Middelen en afhankelijkheden (5.6)</strong>
+                <small>Mensen, IT-systemen, locaties en leveranciers in kaart brengen.</small>
+            </div>
+            <div class="bia-step" data-info="bia6">
+                <span class="step-nr">06</span>
+                <strong>Analyseren en consolideren (5.7)</strong>
+                <small>Gegevens samenbrengen tot één overzicht van kritieke eisen.</small>
+            </div>
+            <div class="bia-step" data-info="bia7">
+                <span class="step-nr">07</span>
+                <strong>Goedkeuring topmanagement (5.8)</strong>
+                <small>Formele goedkeuring van de BIA-resultaten als basis voor vervolg.</small>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- UITLEGVENSTER (MODAL) -->
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button type="button" class="modal-close" id="closeModal" aria-label="Sluiten">×</button>
+        <h2 id="modalTitle">Titel</h2>
+        <p id="modalText">Uitleg</p>
     </div>
+</div>
 
-    <script src="script.js"></script>
+<!-- KOPPEL HIER JE VOLLEDIGE JAVASCRIPT-BESTAND -->
+<script src="script.js"></script>
+
 </body>
 </html>

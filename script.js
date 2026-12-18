@@ -27,10 +27,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==========================================
-    // 1. UITLEG DATABASE (alleen BCM)
+    // 1. UITLEG DATABASE (compleet BCM-overzicht)
     // ==========================================
 
     const explanations = {
+        // Three Lines & GRCA-kader
+        three_lines: {
+            title: "Three Lines Model (Drie verdedigingslinies)",
+            text: "Het Three Lines-model borgt risicobeheersing en continuïteit in drie lijnen: de 1e lijn (lijnmanagement/uitvoering) is eigenaar van de risico's, de 2e lijn (risk & compliance/BCM-advies) ondersteunt en monitort, en de 3e lijn (interne audit) geeft onafhankelijke zekerheid."
+        },
+        grca_kader: {
+            title: "GRCA-kader (Governance, Risk, Compliance & Audit)",
+            text: "De piramide verbindt strategische sturing door het bestuur (CvB), tactische kaders en jaarlijkse herziening door directie/GRCA, en operationele uitvoering en monitoring binnen de hogeschool."
+        },
+
         // BCM-kader
         beleid: {
             title: "BCM – 1. Beleid",
@@ -39,6 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
         bia: {
             title: "BCM – 2. Business Impact Analyse",
             text: "De BIA brengt in kaart welke processen kritiek zijn, wat een verstoring kost in de tijd en welke middelen nodig zijn om deze processen te hervatten."
+        },
+        risicoanalyse: {
+            title: "BCM – Risico-inventarisatie en -analyse",
+            text: "Identificeert mogelijke dreigingen en verstoringen (zoals IT-uitval, gebouwschade of leveranciersuitval) en beoordeelt de kans en impact op kritieke processen."
         },
         businesscase: {
             title: "BCM – 3. Businesscase en batenlogica",
@@ -56,19 +70,19 @@ document.addEventListener("DOMContentLoaded", () => {
         // BCM-principes (herstelcurve)
         herstelpunt: {
             title: "Herstelpunt (RPO)",
-            text: "Het punt in de tijd tot waar gegevens moeten kunnen worden hersteld na een verstoring. Het bepaalt hoeveel gegevensverlies acceptabel is."
+            text: "Het punt in de tijd tot waar gegevens moeten kunnen worden hersteld na een verstoring (Recovery Point Objective). Het bepaalt hoeveel gegevensverlies maximaal acceptabel is."
         },
         verstoring: {
             title: "Verstoring",
             text: "Het moment waarop een incident de bedrijfsactiviteiten onderbreekt of sterk vermindert. Vanaf hier loopt de hersteltijd."
         },
         beoogd: {
-            title: "Herstel beoogd",
-            text: "Het moment waarop de bedrijfsactiviteiten naar verwachting weer op het afgesproken minimumniveau zijn (herstelstreef)."
+            title: "Herstel beoogd (RTO)",
+            text: "Het moment waarop de bedrijfsactiviteiten naar verwachting weer op het afgesproken minimumniveau zijn (Recovery Time Objective / herstelstreef)."
         },
         noodzakelijk: {
-            title: "Herstel noodzakelijk",
-            text: "Het uiterste moment waarop herstel moet zijn bereikt. Daarna zijn de gevolgen voor de organisatie niet meer acceptabel (maximaal toelaatbare verstoringsduur)."
+            title: "Herstel noodzakelijk (MTPD)",
+            text: "Het uiterste moment waarop herstel moet zijn bereikt (Maximum Tolerable Period of Disruption). Daarna zijn de gevolgen voor de organisatie niet meer acceptabel."
         },
 
         // PDCA (ISO 22301, hoofdstuk 8)
@@ -77,8 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
             text: "Het plannen, implementeren en beheersen van de processen die nodig zijn om aan de BCM-eisen te voldoen."
         },
         p82: {
-            title: "8.2 Bedrijfsimpactanalyse",
-            text: "Het vaststellen van kritieke activiteiten en hersteltijden. De basis voor alle verdere keuzes in het BCM-proces."
+            title: "8.2 Bedrijfsimpactanalyse en risicobeoordeling",
+            text: "Het vaststellen van kritieke activiteiten, hersteltijden en verstoringrisico's. De basis voor alle verdere keuzes in het BCM-proces."
         },
         p83: {
             title: "8.3 Strategieën en oplossingen voor bedrijfscontinuïteit",
@@ -99,8 +113,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Levenscyclus
         life_bia: {
-            title: "Business Impact Analyse",
+            title: "Business Impact Analyse (Levenscyclus)",
             text: "Bepalen welke processen kritiek zijn en welke impact een verstoring heeft in de tijd."
+        },
+        life_risk: {
+            title: "Risk Assessment (Risicobeoordeling)",
+            text: "Analyseren van dreigingen en kwetsbaarheden die de kritieke bedrijfsprocessen kunnen verstoren."
         },
         life_strategies: {
             title: "Continuïteitsstrategieën",
@@ -191,10 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .js-progress { position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 99999;
             background: linear-gradient(90deg, #00d4ff, #a855f7, #ff4d9d); box-shadow: 0 0 14px #00d4ff; }
 
-        .js-toolbar { position: fixed; right: 22px; bottom: 22px; z-index: 9998; display: flex; gap: 9px;
+        .js-toolbar { position: fixed; right: 22px; bottom: 22px; z-index: 9998; display: flex; gap: 8px;
             flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 44px); }
-        .js-toolbar button { width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px;
-            background: #17233c; color: white; font-size: 19px; cursor: pointer;
+        .js-toolbar button { width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px;
+            background: #17233c; color: white; font-size: 17px; font-family: inherit; font-weight: 700; cursor: pointer;
             box-shadow: 0 8px 25px rgba(0,0,0,.2); transition: .25s ease; }
         .js-toolbar button:hover { transform: translateY(-5px) scale(1.08); background: #2864d7; }
         .js-toolbar button:focus-visible { outline: 3px solid #f4b942; outline-offset: 3px; }
@@ -211,14 +229,15 @@ document.addEventListener("DOMContentLoaded", () => {
         .js-tip.on { opacity: 1; transform: none; }
 
         .js-overlay { position: fixed; inset: 0; z-index: 10001; background: rgba(5, 12, 27, .78);
-            backdrop-filter: blur(12px); display: grid; place-items: start center; padding: 12vh 20px 20px;
+            backdrop-filter: blur(12px); display: grid; place-items: start center; padding: 10vh 20px 20px;
             opacity: 0; visibility: hidden; transition: .25s ease; }
         .js-overlay.active { opacity: 1; visibility: visible; }
-        .js-box { width: min(620px, 100%); background: #fff; color: #17233c; border-radius: 20px; padding: 24px;
-            box-shadow: 0 25px 100px rgba(0,0,0,.4); max-height: 80vh; overflow-y: auto; }
+        .js-box { width: min(680px, 100%); background: #fff; color: #17233c; border-radius: 20px; padding: 24px;
+            box-shadow: 0 25px 100px rgba(0,0,0,.4); max-height: 82vh; overflow-y: auto; }
         .js-box h2 { font-family: 'Outfit', sans-serif; margin-bottom: 8px; }
-        .js-box input { width: 100%; padding: 17px; border: 1px solid #dce2ed; border-radius: 12px; outline: none;
-            font-size: 16px; box-sizing: border-box; margin-top: 8px; }
+        .js-box input[type="text"], .js-box input[type="search"], .js-box input:not([type]) {
+            width: 100%; padding: 15px; border: 1px solid #dce2ed; border-radius: 12px; outline: none;
+            font-size: 15px; box-sizing: border-box; margin-top: 8px; }
         .js-box input:focus { border-color: #25b6c4; box-shadow: 0 0 0 4px rgba(37,182,196,.15); }
 
         .js-results { margin-top: 12px; max-height: 45vh; overflow-y: auto; }
@@ -303,7 +322,9 @@ document.addEventListener("DOMContentLoaded", () => {
         .js-btn:hover { background: #c9275b; transform: translateY(-2px); }
         .js-btn.ghost { background: #edf5f7; color: #075064; }
         .js-btn.ghost:hover { background: #d9ebef; }
-        .js-btn-row { margin: -8px 0 22px; }
+        .js-btn.success { background: #60b77a; color: #fff; }
+        .js-btn.success:hover { background: #4ca366; }
+        .js-btn-row { margin: -8px 0 22px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
         /* BIA-voortgang */
         .js-bia-progress { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
@@ -340,15 +361,90 @@ document.addEventListener("DOMContentLoaded", () => {
         .js-opt.right { border-color: #60b77a; background: rgba(96,183,122,.18); }
         .js-opt.wrong { border-color: #e83c70; background: rgba(232,60,112,.14); }
         .js-feedback { margin-top: 12px; font-weight: 700; min-height: 24px; }
-        .js-quiz-actions { margin-top: 14px; display: flex; gap: 8px; justify-content: flex-end; }
-        .js-help-list { list-style: none; margin-top: 12px; }
+        .js-quiz-actions { margin-top: 14px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+        .js-help-list { list-style: none; margin-top: 12px; padding: 0; }
         .js-help-list li { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0;
             border-bottom: 1px solid rgba(120,144,156,.25); font-size: 14px; }
         .js-help-list kbd { background: #edf5f7; color: #075064; padding: 2px 8px; border-radius: 6px;
             font-weight: 700; font-size: 12px; }
 
+        /* extra leerfuncties */
+        .js-feature-intro { color: #64748b; line-height: 1.65; margin: 8px 0 16px; }
+        .js-feature-card { background: #f3f6fb; border: 1px solid #dce5ef; border-radius: 14px; padding: 14px; margin: 10px 0; }
+        .js-feature-card h3 { margin: 0 0 7px; font-size: 16px; }
+        .js-feature-card p { margin: 0; line-height: 1.6; }
+        .js-feature-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+        .js-feature-actions button:not(.js-btn), .js-feature-option { border: 1px solid #d5e0eb; background: #f3f6fb; color: #17233c;
+            border-radius: 11px; padding: 10px 13px; font: inherit; font-weight: 600; cursor: pointer; transition: .2s; }
+        .js-feature-option { display: block; width: 100%; text-align: left; margin: 8px 0; line-height: 1.45; }
+        .js-feature-option:hover:not(:disabled), .js-feature-actions button:not(.js-btn):hover { border-color: #25b6c4; background: #e4f6f7; }
+        .js-feature-option:disabled { cursor: default; opacity: 1; }
+        .js-feature-option.correct { border-color: #60b77a; background: #e5f6e9; }
+        .js-feature-option.incorrect { border-color: #e83c70; background: #fff0f3; }
+        .js-feature-search { margin: 10px 0 14px !important; }
+        .js-feature-muted { color: #64748b; font-size: 13px; }
+        .js-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+        .js-feature-stat { background: #f3f6fb; border-radius: 13px; padding: 14px; }
+        .js-feature-stat strong { display: block; font-size: 22px; color: #087e91; }
+        .js-feature-stat span { font-size: 12px; color: #64748b; }
+        .js-feature-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+        .js-feature-table th, .js-feature-table td { border: 1px solid #dce5ef; padding: 10px; text-align: left; vertical-align: top; }
+        .js-feature-table th { background: #edf5f7; }
+
+        /* flashcards */
+        .js-flashcard { min-height: 190px; background: linear-gradient(135deg, #f3f8fb, #e6f2f6); border: 2px solid #25b6c4;
+            border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease;
+            margin: 14px 0; user-select: none; }
+        .js-flashcard:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(37,182,196,.2); }
+        .js-flashcard.flipped { background: linear-gradient(135deg, #17233c, #24395c); color: #fff; border-color: #60b77a; }
+        .js-flashcard h3 { font-size: 20px; margin: 8px 0; }
+        .js-flashcard p { font-size: 15px; line-height: 1.65; margin: 6px 0; }
+
+        /* koppelspel */
+        .js-match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+        .js-match-col { display: flex; flex-direction: column; gap: 8px; }
+        .js-match-card { padding: 11px 13px; border-radius: 12px; border: 2px solid #dce5ef; background: #f8fafd;
+            color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: .2s; }
+        .js-match-card:hover:not(:disabled) { border-color: #25b6c4; }
+        .js-match-card.selected { border-color: #2864d7; background: #dceaff; font-weight: 700; }
+        .js-match-card.matched { border-color: #60b77a; background: rgba(96,183,122,.2); opacity: .75; cursor: default; }
+        .js-match-card.shake { border-color: #e83c70; background: rgba(232,60,112,.15); }
+
+        /* simulator & notities */
+        .js-sim-row { margin: 12px 0; }
+        .js-sim-row label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .js-sim-row input[type="range"] { width: 100%; accent-color: #25b6c4; }
+        .js-notes-area { width: 100%; min-height: 190px; padding: 14px; border-radius: 12px; border: 1px solid #dce2ed;
+            font: inherit; font-size: 14px; line-height: 1.6; box-sizing: border-box; resize: vertical; }
+
+        .js-dark .js-feature-intro, .js-dark .js-feature-muted { color: #b6c5d8; }
+        .js-dark .js-feature-card, .js-dark .js-feature-stat, .js-dark .js-feature-option, .js-dark .js-match-card {
+            background: #24334d; border-color: #40516d; color: #edf3ff; }
+        .js-dark .js-match-card.selected { background: #2d4b7a; border-color: #00d4ff; }
+        .js-dark .js-feature-option.correct { background: #174b39; border-color: #60b77a; }
+        .js-dark .js-feature-option.incorrect { background: #54283b; border-color: #e83c70; }
+        .js-dark .js-feature-table th { background: #293d4d; }
+        .js-dark .js-feature-table td, .js-dark .js-feature-table th { border-color: #40516d; }
+        .js-dark .js-flashcard:not(.flipped) { background: linear-gradient(135deg, #24334d, #1b2840); color: #edf3ff; }
+        .js-dark .js-notes-area { background: #101827; color: #edf3ff; border-color: #40516d; }
+
+        body.js-high-contrast { background: #000 !important; color: #fff !important; }
+        body.js-high-contrast * { color: #fff !important; border-color: #ffeb3b !important; }
+        body.js-high-contrast button, body.js-high-contrast input, body.js-high-contrast textarea { background: #000 !important; outline-color: #ffeb3b !important; }
+        html.js-large-text { font-size: 112.5%; }
+        html.js-larger-text { font-size: 125%; }
+        html.js-no-motion *, html.js-no-motion *::before, html.js-no-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
         .js-confetti { position: fixed; inset: 0; z-index: 100003; pointer-events: none; }
 
+        @media (max-width: 700px) {
+            .js-toolbar { right: 10px; bottom: 10px; gap: 5px; }
+            .js-toolbar button { width: 40px; height: 40px; border-radius: 12px; font-size: 15px; }
+            .js-match-grid { grid-template-columns: 1fr; }
+            .js-feature-table { font-size: 11px; }
+            .js-feature-table th, .js-feature-table td { padding: 7px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important;
                 transition-duration: .01ms !important; }
@@ -371,8 +467,17 @@ document.addEventListener("DOMContentLoaded", () => {
     toolbar.innerHTML = `
         <button type="button" id="jsSearch" title="Zoeken (Ctrl + K)" aria-label="Zoeken">⌕</button>
         <button type="button" id="jsQuizBtn" title="Quiz (Q)" aria-label="Quiz">✎</button>
+        <button type="button" id="jsFlashcardsBtn" title="Flashcards (F)" aria-label="Flashcards">🗂</button>
+        <button type="button" id="jsMatchBtn" title="Koppelspel (M)" aria-label="Koppelspel">🧩</button>
+        <button type="button" id="jsRtoBtn" title="RTO/RPO Simulator" aria-label="RTO/RPO Simulator">⏱</button>
+        <button type="button" id="jsScenarioBtn" title="Risicoscenario's" aria-label="Risicoscenario's">◇</button>
+        <button type="button" id="jsGlossaryBtn" title="Begrippenlijst" aria-label="Begrippenlijst">Aa</button>
+        <button type="button" id="jsCompareBtn" title="Vergelijker" aria-label="Vergelijker">⇄</button>
+        <button type="button" id="jsNotesBtn" title="Mijn notities (N)" aria-label="Mijn notities">📝</button>
+        <button type="button" id="jsLearningBtn" title="Mijn leerbewijs" aria-label="Mijn leerbewijs">✓</button>
         <button type="button" id="jsTourBtn" title="Rondleiding (R)" aria-label="Rondleiding">➤</button>
         <button type="button" id="jsTheme" title="Donkere modus (T)" aria-label="Donkere modus">☾</button>
+        <button type="button" id="jsAccessBtn" title="Toegankelijkheid" aria-label="Toegankelijkheid">◐</button>
         <button type="button" id="jsHelpBtn" title="Sneltoetsen (?)" aria-label="Sneltoetsen">?</button>
         <button type="button" id="jsTop" title="Terug naar boven" aria-label="Terug naar boven">↑</button>
     `;
@@ -497,14 +602,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
 
     const modal = $("#infoModal");
-    const modalContent = $(".modal-content", modal);
+    const modalContent = modal ? $(".modal-content", modal) : null;
     const modalTitle = $("#modalTitle");
     const modalText = $("#modalText");
     const closeModal = $("#closeModal");
 
     const badge = document.createElement("span");
     badge.className = "js-badge";
-    modalContent.insertBefore(badge, modalTitle);
+    if (modalContent && modalTitle) modalContent.insertBefore(badge, modalTitle);
 
     const chips = document.createElement("div");
     chips.className = "js-chips";
@@ -516,19 +621,19 @@ document.addEventListener("DOMContentLoaded", () => {
         <span id="jsCount"></span>
         <button type="button" id="jsNext">Volgende →</button>
     `;
-    modalContent.append(chips, modalNav);
+    if (modalContent) modalContent.append(chips, modalNav);
 
     let currentKey = null;
     let lastFocus = null;
 
     function isModalOpen() {
-        return modal.classList.contains("show");
+        return Boolean(modal && modal.classList.contains("show"));
     }
 
     function openInfo(key, { fromNav = false } = {}) {
         const info = explanations[key];
 
-        if (!info) {
+        if (!info || !modal) {
             showToast("Meer informatie volgt binnenkort!");
             return;
         }
@@ -557,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.classList.add("show", "active");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("js-modal-open");
-        closeModal.focus({ preventScroll: true });
+        closeModal?.focus({ preventScroll: true });
 
         markSeen(key);
 
@@ -582,11 +687,11 @@ document.addEventListener("DOMContentLoaded", () => {
         openInfo(order[index], { fromNav: true });
     }
 
-    closeModal.addEventListener("click", hideModal);
-    $("#jsPrev").addEventListener("click", () => stepModal(-1));
-    $("#jsNext").addEventListener("click", () => stepModal(1));
+    closeModal?.addEventListener("click", hideModal);
+    $("#jsPrev")?.addEventListener("click", () => stepModal(-1));
+    $("#jsNext")?.addEventListener("click", () => stepModal(1));
 
-    modal.addEventListener("click", event => {
+    modal?.addEventListener("click", event => {
         if (event.target === modal) hideModal();
     });
 
@@ -660,7 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
     search.box.innerHTML = `
         <h2>Zoeken</h2>
         <p>Zoek naar een begrip binnen BCM. Gebruik ↑ ↓ en Enter.</p>
-        <input id="jsSearchInput" placeholder="Bijvoorbeeld: BIA, herstelpunt, oefenprogramma..." autocomplete="off">
+        <input id="jsSearchInput" placeholder="Bijvoorbeeld: BIA, Three Lines, herstelpunt, oefenprogramma..." autocomplete="off">
         <div class="js-results" id="jsSearchResults"></div>
         <small>Druk op ESC om te sluiten</small>
     `;
@@ -765,7 +870,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const NS = "http://www.w3.org/2000/svg";
         const length = curvePath.getTotalLength();
 
-        // Lijn tekent zichzelf zodra de kaart in beeld komt
         curvePath.style.strokeDasharray = length;
         curvePath.style.strokeDashoffset = length;
         new IntersectionObserver((entries, obs) => {
@@ -801,6 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
         panel.innerHTML = `
             <button type="button" class="js-btn" id="jsPlay">▶ Afspelen</button>
             <input type="range" id="jsTime" min="0" max="1000" value="0" aria-label="Tijd op de herstelcurve">
+            <button type="button" class="js-btn ghost" id="jsOpenSimInline">⏱ Open RTO/RPO Simulator</button>
             <div class="js-curve-status" id="jsStatus"></div>
         `;
         $(".curve-wrap").after(panel);
@@ -860,6 +965,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         playButton.addEventListener("click", () => (playing ? stopPlaying() : startPlaying()));
+        $("#jsOpenSimInline").addEventListener("click", () => openRtoSimulator());
 
         updateCurve(0);
     }
@@ -876,7 +982,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const row = document.createElement("div");
         row.className = "js-btn-row";
         row.innerHTML = `<button type="button" class="js-btn" id="jsCycle">▶ Doorloop de cyclus</button>`;
-        $(".sub", pdcaCard).after(row);
+        $(".sub", pdcaCard)?.after(row);
 
         const sequence = ["p81", "p82", "p83", "p84", "p85", "p86"];
         const cycleButton = $("#jsCycle");
@@ -896,7 +1002,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function runCycle(step = 0) {
             clearCycle();
-            if (step >= sequence.length) { stopCycle(); showToast("Cyclus doorlopen: plan, uitvoeren, controleren en verbeteren."); return; }
+            if (step >= sequence.length) {
+                stopCycle();
+                showToast("Cyclus doorlopen: plan, uitvoeren, controleren en verbeteren.");
+                return;
+            }
 
             const key = sequence[step];
             const element = $(`[data-info="${key}"]`, pdca);
@@ -982,7 +1092,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 11. QUIZ
+    // 11. QUIZ (8 vragen)
     // ==========================================
 
     const quizOverlay = makeOverlay();
@@ -990,7 +1100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startQuiz() {
         closeAllOverlays();
-        const keys = shuffle(order).slice(0, 5);
+        const keys = shuffle(order).slice(0, 8);
 
         quiz = {
             index: 0,
@@ -1014,9 +1124,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (quiz.index >= quiz.questions.length) {
             const percent = Math.round((quiz.score / quiz.questions.length) * 100);
-            const message = percent === 100 ? "Perfect! Je kent je BCM."
-                : percent >= 60 ? "Goed gedaan! Nog even oefenen voor de top."
-                : "Neem de uitleg nog eens door en probeer het opnieuw.";
+            store.set("bcm_quiz_best", Math.max(store.get("bcm_quiz_best", 0), percent));
+            const message = percent === 100 ? "Perfect! Je kent je BCM door en door."
+                : percent >= 70 ? "Goed gedaan! Nog even oefenen voor de 100%."
+                : "Neem de uitleg of flashcards nog eens door en probeer het opnieuw.";
 
             box.innerHTML = `
                 <h2>Resultaat</h2>
@@ -1116,8 +1227,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const tourTargets = $$(".bcm-banner, .bcm-card");
     const tourTexts = [
         "Welkom! Deze rondleiding loopt langs de onderdelen van Business Continuity Management bij Hogeschool Rotterdam.",
+        "De Three Lines en het GRCA-kader laten zien hoe sturing, uitvoering en onafhankelijke toetsing samenwerken.",
         "Het BCM-kader bestaat uit vijf onderdelen, van beleid tot testen. Klik op een blok voor uitleg.",
-        "Zo herstellen bedrijfsactiviteiten na een verstoring. Gebruik de schuifbalk of druk op afspelen.",
+        "Zo herstellen bedrijfsactiviteiten na een verstoring (RPO, RTO en MTPD). Gebruik de schuifbalk of open de simulator.",
         "Het BCM-proces volgens ISO 22301 (hoofdstuk 8). Druk op 'Doorloop de cyclus' om de stappen te zien.",
         "De levenscyclus loopt van impactanalyse tot governance.",
         "Het BIA-proces in zeven stappen plus evaluatie. Vink af wat je hebt doorlopen."
@@ -1184,7 +1296,363 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 13. SNELTOETSEN-OVERZICHT
+    // 13. FLASHCARDS (met spatiebalk omdraaien)
+    // ==========================================
+
+    const flashOverlay = makeOverlay();
+    let flashDeck = [...order];
+    let flashIndex = 0;
+    let flashFlipped = false;
+    const mastered = new Set(store.get("bcm_flash_mastered", []).filter(k => explanations[k]));
+
+    function renderFlashcards() {
+        const box = flashOverlay.box;
+        const key = flashDeck[flashIndex];
+        const info = explanations[key];
+        const isMastered = mastered.has(key);
+
+        box.innerHTML = `
+            <div class="js-quiz-meta">
+                <span>Kaart ${flashIndex + 1} van ${flashDeck.length}</span>
+                <span>Beheerst: ${mastered.size} / ${total}</span>
+            </div>
+            <div class="js-bar"><span style="width:${(mastered.size / total) * 100}%"></span></div>
+            <div class="js-flashcard ${flashFlipped ? "flipped" : ""}" id="jsFlashCard" role="button" tabindex="0">
+                <span class="js-badge">${flashFlipped ? "Uitleg" : keyGroup[key]}</span>
+                ${flashFlipped ? `<p>${info.text}</p>` : `<h3>${info.title}</h3><small class="js-feature-muted">Klik of druk op Spatie om om te draaien</small>`}
+            </div>
+            <div class="js-feature-actions" style="justify-content:space-between">
+                <div>
+                    <button type="button" class="js-btn ghost" id="jsFlashPrev">← Vorige</button>
+                    <button type="button" class="js-btn ghost" id="jsFlashNext">Volgende →</button>
+                </div>
+                <div>
+                    <button type="button" class="js-btn ${isMastered ? "success" : "ghost"}" id="jsFlashMaster">${isMastered ? "✓ Beheerst" : "Markeer als gekend"}</button>
+                    <button type="button" class="js-btn ghost" id="jsFlashShuffle">🔀 Schudden</button>
+                </div>
+            </div>
+        `;
+
+        const flip = () => {
+            flashFlipped = !flashFlipped;
+            markSeen(key);
+            renderFlashcards();
+        };
+
+        $("#jsFlashCard", box).addEventListener("click", flip);
+        $("#jsFlashPrev", box).addEventListener("click", () => {
+            flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+            flashFlipped = false;
+            renderFlashcards();
+        });
+        $("#jsFlashNext", box).addEventListener("click", () => {
+            flashIndex = (flashIndex + 1) % flashDeck.length;
+            flashFlipped = false;
+            renderFlashcards();
+        });
+        $("#jsFlashMaster", box).addEventListener("click", () => {
+            if (mastered.has(key)) mastered.delete(key);
+            else {
+                mastered.add(key);
+                if (mastered.size === total) {
+                    showToast("Alle flashcards beheerst! Geweldig!", 3600);
+                    confetti();
+                }
+            }
+            store.set("bcm_flash_mastered", [...mastered]);
+            renderFlashcards();
+        });
+        $("#jsFlashShuffle", box).addEventListener("click", () => {
+            flashDeck = shuffle(order);
+            flashIndex = 0;
+            flashFlipped = false;
+            renderFlashcards();
+            showToast("Kaarten geschud!");
+        });
+    }
+
+    function openFlashcards() {
+        closeAllOverlays();
+        flashFlipped = false;
+        renderFlashcards();
+        flashOverlay.overlay.classList.add("active");
+    }
+
+    flashOverlay.overlay.addEventListener("click", e => { if (e.target === flashOverlay.overlay) flashOverlay.overlay.classList.remove("active"); });
+    $("#jsFlashcardsBtn").addEventListener("click", openFlashcards);
+
+
+    // ==========================================
+    // 14. KOPPELSPEL (Matching Game)
+    // ==========================================
+
+    const matchOverlay = makeOverlay();
+    let matchTimer = null;
+
+    function startMatchGame() {
+        closeAllOverlays();
+        clearInterval(matchTimer);
+
+        const roundKeys = shuffle(order).slice(0, 6);
+        const leftTerms = shuffle(roundKeys);
+        const rightDefs = shuffle(roundKeys);
+        let selectedTerm = null;
+        let selectedDef = null;
+        const matched = new Set();
+        let mistakes = 0;
+        const startTime = Date.now();
+
+        const box = matchOverlay.box;
+        box.innerHTML = `
+            <h2>Koppelspel: Begrip & Uitleg</h2>
+            <p class="js-feature-intro">Klik links op een begrip en rechts op de bijbehorende omschrijving.</p>
+            <div class="js-quiz-meta">
+                <span id="jsMatchStats">Gekoppeld: 0 / ${roundKeys.length} · Fouten: 0</span>
+                <span id="jsMatchTime">Tijd: 0s</span>
+            </div>
+            <div class="js-match-grid">
+                <div class="js-match-col" id="jsMatchLeft"></div>
+                <div class="js-match-col" id="jsMatchRight"></div>
+            </div>
+            <div class="js-feature-actions">
+                <button type="button" class="js-btn ghost" id="jsMatchRestart">Nieuwe ronde</button>
+                <button type="button" class="js-btn ghost" id="jsMatchClose">Sluiten</button>
+            </div>
+        `;
+
+        matchTimer = setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const timeEl = $("#jsMatchTime", box);
+            if (timeEl) timeEl.textContent = `Tijd: ${elapsed}s`;
+        }, 500);
+
+        const leftCol = $("#jsMatchLeft", box);
+        const rightCol = $("#jsMatchRight", box);
+
+        function checkPair() {
+            if (!selectedTerm || !selectedDef) return;
+            const termKey = selectedTerm.dataset.key;
+            const defKey = selectedDef.dataset.key;
+
+            if (termKey === defKey) {
+                matched.add(termKey);
+                selectedTerm.classList.remove("selected");
+                selectedDef.classList.remove("selected");
+                selectedTerm.classList.add("matched");
+                selectedDef.classList.add("matched");
+                selectedTerm.disabled = true;
+                selectedDef.disabled = true;
+                markSeen(termKey);
+            } else {
+                mistakes++;
+                const t = selectedTerm;
+                const d = selectedDef;
+                t.classList.add("shake");
+                d.classList.add("shake");
+                setTimeout(() => {
+                    t.classList.remove("selected", "shake");
+                    d.classList.remove("selected", "shake");
+                }, 450);
+            }
+            selectedTerm = null;
+            selectedDef = null;
+            $("#jsMatchStats", box).textContent = `Gekoppeld: ${matched.size} / ${roundKeys.length} · Fouten: ${mistakes}`;
+
+            if (matched.size === roundKeys.length) {
+                clearInterval(matchTimer);
+                const finalSec = Math.floor((Date.now() - startTime) / 1000);
+                const prevBest = store.get("bcm_match_best", null);
+                if (!prevBest || finalSec < prevBest) store.set("bcm_match_best", finalSec);
+                showToast(`Alle paren gekoppeld in ${finalSec}s (${mistakes} fouten)!`, 3600);
+                confetti();
+            }
+        }
+
+        leftTerms.forEach(key => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "js-match-card";
+            btn.dataset.key = key;
+            btn.textContent = explanations[key].title;
+            btn.addEventListener("click", () => {
+                if (matched.has(key)) return;
+                $$(".js-match-card", leftCol).forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                selectedTerm = btn;
+                checkPair();
+            });
+            leftCol.appendChild(btn);
+        });
+
+        rightDefs.forEach(key => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "js-match-card";
+            btn.dataset.key = key;
+            btn.textContent = explanations[key].text;
+            btn.addEventListener("click", () => {
+                if (matched.has(key)) return;
+                $$(".js-match-card", rightCol).forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                selectedDef = btn;
+                checkPair();
+            });
+            rightCol.appendChild(btn);
+        });
+
+        $("#jsMatchRestart", box).addEventListener("click", startMatchGame);
+        $("#jsMatchClose", box).addEventListener("click", () => {
+            clearInterval(matchTimer);
+            matchOverlay.overlay.classList.remove("active");
+        });
+
+        matchOverlay.overlay.classList.add("active");
+    }
+
+    matchOverlay.overlay.addEventListener("click", e => {
+        if (e.target === matchOverlay.overlay) {
+            clearInterval(matchTimer);
+            matchOverlay.overlay.classList.remove("active");
+        }
+    });
+    $("#jsMatchBtn").addEventListener("click", startMatchGame);
+
+
+    // ==========================================
+    // 15. RTO / RPO / MTPD SIMULATOR
+    // ==========================================
+
+    const rtoOverlay = makeOverlay();
+
+    function openRtoSimulator() {
+        closeAllOverlays();
+        const box = rtoOverlay.box;
+        box.innerHTML = `
+            <h2>RTO / RPO / MTPD Simulator</h2>
+            <p class="js-feature-intro">Simuleer een verstoring bij Hogeschool Rotterdam en bekijk direct het effect op dataverlies en bedrijfscontinuïteit.</p>
+            <div class="js-feature-card">
+                <div class="js-sim-row">
+                    <label><span>Laatste back-up vóór verstoring (dataverlies)</span><span id="simLossVal">2 uur</span></label>
+                    <input type="range" id="simLoss" min="0" max="24" value="2">
+                </div>
+                <div class="js-sim-row">
+                    <label><span>Herstelpunt (RPO – maximaal acceptabel dataverlies)</span><span id="simRpoVal">4 uur</span></label>
+                    <input type="range" id="simRpo" min="1" max="24" value="4">
+                </div>
+                <div class="js-sim-row">
+                    <label><span>Werkelijke herstelduur van het incident</span><span id="simDownVal">5 uur</span></label>
+                    <input type="range" id="simDown" min="1" max="48" value="5">
+                </div>
+                <div class="js-sim-row">
+                    <label><span>Herstel beoogd (RTO)</span><span id="simRtoVal">6 uur</span></label>
+                    <input type="range" id="simRto" min="1" max="36" value="6">
+                </div>
+                <div class="js-sim-row">
+                    <label><span>Herstel noodzakelijk (MTPD)</span><span id="simMtpdVal">12 uur</span></label>
+                    <input type="range" id="simMtpd" min="2" max="48" value="12">
+                </div>
+            </div>
+            <div class="js-feature-grid" id="simOutput"></div>
+            <div class="js-feature-actions">
+                <button type="button" class="js-btn ghost" id="jsRtoClose">Sluiten</button>
+            </div>
+        `;
+
+        const loss = $("#simLoss", box);
+        const rpo = $("#simRpo", box);
+        const down = $("#simDown", box);
+        const rto = $("#simRto", box);
+        const mtpd = $("#simMtpd", box);
+        const output = $("#simOutput", box);
+
+        function recalc() {
+            const vLoss = +loss.value;
+            const vRpo = +rpo.value;
+            const vDown = +down.value;
+            const vRto = +rto.value;
+            const vMtpd = Math.max(vRto, +mtpd.value);
+            mtpd.value = vMtpd;
+
+            $("#simLossVal", box).textContent = `${vLoss} uur`;
+            $("#simRpoVal", box).textContent = `${vRpo} uur`;
+            $("#simDownVal", box).textContent = `${vDown} uur`;
+            $("#simRtoVal", box).textContent = `${vRto} uur`;
+            $("#simMtpdVal", box).textContent = `${vMtpd} uur`;
+
+            const rpoOk = vLoss <= vRpo;
+            const rtoOk = vDown <= vRto;
+            const mtpdOk = vDown <= vMtpd;
+
+            output.innerHTML = `
+                <div class="js-feature-stat" style="border:2px solid ${rpoOk ? "#60b77a" : "#e83c70"}">
+                    <strong>${rpoOk ? "Binnen RPO ✓" : "RPO Overschreden ✕"}</strong>
+                    <span>${rpoOk ? `Slechts ${vLoss}u data opnieuw invoeren (limiet ${vRpo}u).` : `${vLoss - vRpo}u meer dataverlies dan toegestaan!`}</span>
+                </div>
+                <div class="js-feature-stat" style="border:2px solid ${rtoOk ? "#60b77a" : mtpdOk ? "#f4b942" : "#e83c70"}">
+                    <strong>${rtoOk ? "Herstel beoogd gehaald ✓" : mtpdOk ? "Tussen RTO en MTPD ⚠" : "Kritieke grens (MTPD) voorbij ✕"}</strong>
+                    <span>${rtoOk ? `Binnen streeftijd van ${vRto}u hersteld.` : mtpdOk ? `Streeftijd (${vRto}u) gemist, maar nog vóór uiterste grens (${vMtpd}u).` : `Schade is onacceptabel (${vDown}u > ${vMtpd}u)!`}</span>
+                </div>
+            `;
+        }
+
+        [loss, rpo, down, rto, mtpd].forEach(el => el.addEventListener("input", recalc));
+        recalc();
+        $("#jsRtoClose", box).addEventListener("click", () => rtoOverlay.overlay.classList.remove("active"));
+        rtoOverlay.overlay.classList.add("active");
+    }
+
+    rtoOverlay.overlay.addEventListener("click", e => { if (e.target === rtoOverlay.overlay) rtoOverlay.overlay.classList.remove("active"); });
+    $("#jsRtoBtn").addEventListener("click", openRtoSimulator);
+
+
+    // ==========================================
+    // 16. EIGEN NOTITIES
+    // ==========================================
+
+    const notesOverlay = makeOverlay();
+
+    function openNotes() {
+        closeAllOverlays();
+        const box = notesOverlay.box;
+        const savedNotes = store.get("bcm_user_notes", "");
+        box.innerHTML = `
+            <h2>Mijn BCM-notities</h2>
+            <p class="js-feature-intro">Schrijf hier je eigen samenvatting, vragen of aantekeningen. Alles wordt automatisch opgeslagen in je browser.</p>
+            <textarea class="js-notes-area" id="jsNotesText" placeholder="Bijvoorbeeld: Verschil tussen RPO (dataverlies) en RTO (hersteltijd)...">${savedNotes}</textarea>
+            <div class="js-feature-actions">
+                <button type="button" class="js-btn" id="jsNotesDownload">Download als .txt</button>
+                <button type="button" class="js-btn ghost" id="jsNotesClear">Wissen</button>
+                <button type="button" class="js-btn ghost" id="jsNotesClose">Sluiten</button>
+            </div>
+        `;
+        const area = $("#jsNotesText", box);
+        area.addEventListener("input", () => store.set("bcm_user_notes", area.value));
+        $("#jsNotesDownload", box).addEventListener("click", () => {
+            const blob = new Blob([area.value || "Geen notities ingevuld."], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "bcm-notities.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Notities gedownload.");
+        });
+        $("#jsNotesClear", box).addEventListener("click", () => {
+            area.value = "";
+            store.set("bcm_user_notes", "");
+            showToast("Notities gewist.");
+        });
+        $("#jsNotesClose", box).addEventListener("click", () => notesOverlay.overlay.classList.remove("active"));
+        notesOverlay.overlay.classList.add("active");
+        area.focus();
+    }
+
+    notesOverlay.overlay.addEventListener("click", e => { if (e.target === notesOverlay.overlay) notesOverlay.overlay.classList.remove("active"); });
+    $("#jsNotesBtn").addEventListener("click", openNotes);
+
+
+    // ==========================================
+    // 17. SNELTOETSEN-OVERZICHT
     // ==========================================
 
     const help = makeOverlay();
@@ -1194,6 +1662,9 @@ document.addEventListener("DOMContentLoaded", () => {
             <li><span>Zoeken</span><kbd>Ctrl + K</kbd></li>
             <li><span>Vorige / volgende uitleg</span><kbd>← →</kbd></li>
             <li><span>Quiz starten</span><kbd>Q</kbd></li>
+            <li><span>Flashcards openen</span><kbd>F</kbd></li>
+            <li><span>Koppelspel starten</span><kbd>M</kbd></li>
+            <li><span>Mijn notities</span><kbd>N</kbd></li>
             <li><span>Rondleiding starten</span><kbd>R</kbd></li>
             <li><span>Donkere modus</span><kbd>T</kbd></li>
             <li><span>Naar boven</span><kbd>Home</kbd></li>
@@ -1223,12 +1694,14 @@ document.addEventListener("DOMContentLoaded", () => {
         closeQuiz();
         closeHelp();
         stopTour();
-        closeFeatureOverlays();
+        clearInterval(matchTimer);
+        [flashOverlay, matchOverlay, rtoOverlay, notesOverlay, scenarioOverlay, glossaryOverlay, compareOverlay, learningOverlay, accessOverlay]
+            .forEach(item => item?.overlay.classList.remove("active"));
     }
 
 
     // ==========================================
-    // 14. DONKERE MODUS (wordt onthouden)
+    // 18. DONKERE MODUS (wordt onthouden)
     // ==========================================
 
     const themeButton = $("#jsTheme");
@@ -1249,7 +1722,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 15. SCROLLVOORTGANG, NAAR BOVEN, NAVIGATIEPUNTEN
+    // 19. SCROLLVOORTGANG, NAAR BOVEN, NAVIGATIEPUNTEN
     // ==========================================
 
     function updateProgress() {
@@ -1292,7 +1765,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 16. ANIMATIES BIJ HET SCROLLEN
+    // 20. ANIMATIES BIJ HET SCROLLEN
     // ==========================================
 
     const revealObserver = new IntersectionObserver(entries => {
@@ -1316,7 +1789,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 17. GLOBALE SNELTOETSEN
+    // 21. GLOBALE SNELTOETSEN
     // ==========================================
 
     document.addEventListener("keydown", event => {
@@ -1335,6 +1808,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
 
+        if (flashOverlay.overlay.classList.contains("active")) {
+            if (event.key === " ") {
+                event.preventDefault();
+                flashFlipped = !flashFlipped;
+                renderFlashcards();
+            } else if (event.key === "ArrowRight") {
+                flashIndex = (flashIndex + 1) % flashDeck.length;
+                flashFlipped = false;
+                renderFlashcards();
+            } else if (event.key === "ArrowLeft") {
+                flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+                flashFlipped = false;
+                renderFlashcards();
+            }
+            return;
+        }
+
         if (isModalOpen()) {
             if (event.key === "ArrowRight") { event.preventDefault(); stepModal(1); }
             if (event.key === "ArrowLeft") { event.preventDefault(); stepModal(-1); }
@@ -1349,6 +1839,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         switch (event.key.toLowerCase()) {
             case "q": startQuiz(); break;
+            case "f": openFlashcards(); break;
+            case "m": startMatchGame(); break;
+            case "n": openNotes(); break;
             case "r": startTour(); break;
             case "t": toggleTheme(); break;
             case "?": openHelp(); break;
@@ -1359,90 +1852,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 18. STARTEN
-    // ==========================================
-
-    updateProgress();
-
-    // Directe link naar een begrip, bijvoorbeeld index.html#herstelpunt
-    const hashKey = decodeURIComponent(location.hash.replace("#", ""));
-    if (hashKey && explanations[hashKey]) {
-        setTimeout(() => openInfo(hashKey), 400);
-    } else {
-        showToast("Welkom! Druk op ? voor alle sneltoetsen.", 3200);
-    }
-
-
-    // ==========================================
-    // 19. EXTRA LEERFUNCTIES: scenario's, begrippen,
+    // 22. EXTRA LEERFUNCTIES: scenario's (8x), begrippen,
     //     frameworkvergelijker, leerbewijs en toegankelijkheid
     // ==========================================
-
-    const extraToolbarButtons = [
-        ["jsScenarioBtn", "◇", "Risicoscenario's"],
-        ["jsGlossaryBtn", "Aa", "Begrippenlijst"],
-        ["jsCompareBtn", "⇄", "Vergelijker"],
-        ["jsLearningBtn", "✓", "Mijn leerbewijs"],
-        ["jsAccessBtn", "◐", "Toegankelijkheid"]
-    ];
-
-    extraToolbarButtons.forEach(([id, icon, label]) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.id = id;
-        button.title = label;
-        button.setAttribute("aria-label", label);
-        button.textContent = icon;
-        toolbar.appendChild(button);
-    });
-
-    style.textContent += `
-        .js-toolbar button { font-family: inherit; }
-        .js-feature-intro { color: #64748b; line-height: 1.65; margin: 8px 0 16px; }
-        .js-feature-card { background: #f3f6fb; border: 1px solid #dce5ef; border-radius: 14px; padding: 14px; margin: 10px 0; }
-        .js-feature-card h3 { margin: 0 0 7px; font-size: 16px; }
-        .js-feature-card p { margin: 0; line-height: 1.6; }
-        .js-feature-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .js-feature-actions button, .js-feature-option { border: 1px solid #d5e0eb; background: #f3f6fb; color: #17233c; border-radius: 11px; padding: 10px 13px; font: inherit; font-weight: 600; cursor: pointer; }
-        .js-feature-option { display: block; width: 100%; text-align: left; margin: 8px 0; line-height: 1.45; }
-        .js-feature-option:hover:not(:disabled), .js-feature-actions button:hover { border-color: #25b6c4; background: #e4f6f7; }
-        .js-feature-option:disabled { cursor: default; opacity: 1; }
-        .js-feature-option.correct { border-color: #60b77a; background: #e5f6e9; }
-        .js-feature-option.incorrect { border-color: #e83c70; background: #fff0f3; }
-        .js-feature-search { margin: 10px 0 14px !important; }
-        .js-feature-muted { color: #64748b; font-size: 13px; }
-        .js-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-        .js-feature-stat { background: #f3f6fb; border-radius: 13px; padding: 14px; }
-        .js-feature-stat strong { display: block; font-size: 24px; color: #087e91; }
-        .js-feature-stat span { font-size: 12px; color: #64748b; }
-        .js-feature-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
-        .js-feature-table th, .js-feature-table td { border: 1px solid #dce5ef; padding: 10px; text-align: left; vertical-align: top; }
-        .js-feature-table th { background: #edf5f7; }
-        .js-dark .js-feature-intro, .js-dark .js-feature-muted { color: #b6c5d8; }
-        .js-dark .js-feature-card, .js-dark .js-feature-stat, .js-dark .js-feature-option { background: #24334d; border-color: #40516d; color: #edf3ff; }
-        .js-dark .js-feature-option.correct { background: #174b39; border-color: #60b77a; }
-        .js-dark .js-feature-option.incorrect { background: #54283b; border-color: #e83c70; }
-        .js-dark .js-feature-table th { background: #293d4d; }
-        .js-dark .js-feature-table td, .js-dark .js-feature-table th { border-color: #40516d; }
-        body.js-high-contrast { background: #000 !important; color: #fff !important; }
-        body.js-high-contrast * { color: #fff !important; border-color: #ffeb3b !important; }
-        body.js-high-contrast button, body.js-high-contrast input { background: #000 !important; outline-color: #ffeb3b !important; }
-        html.js-large-text { font-size: 112.5%; }
-        html.js-larger-text { font-size: 125%; }
-        html.js-no-motion *, html.js-no-motion *::before, html.js-no-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-        @media (max-width: 700px) { .js-toolbar { right: 10px; bottom: 10px; gap: 6px; } .js-toolbar button { width: 42px; height: 42px; border-radius: 13px; } .js-feature-table { font-size: 11px; } .js-feature-table th, .js-feature-table td { padding: 7px; } }
-    `;
 
     const scenarioOverlay = makeOverlay();
     const glossaryOverlay = makeOverlay();
     const compareOverlay = makeOverlay();
     const learningOverlay = makeOverlay();
     const accessOverlay = makeOverlay();
-
-    function closeFeatureOverlays() {
-        [scenarioOverlay, glossaryOverlay, compareOverlay, learningOverlay, accessOverlay]
-            .forEach(item => item.overlay.classList.remove("active"));
-    }
 
     const scenarios = [
         {
@@ -1483,6 +1901,46 @@ document.addEventListener("DOMContentLoaded", () => {
                 { text: "De bevinding vastleggen, verbeteren en opnieuw toetsen.", correct: true, feedback: "Goed! Dit sluit aan op Check en Act binnen PDCA: evalueren, verbeteren en controleren of de verbetering werkt." },
                 { text: "De oefening niet documenteren om onrust te voorkomen.", correct: false, feedback: "Zonder vastlegging gaan leerpunten verloren en is opvolging niet aantoonbaar." },
                 { text: "Alleen de oefening vaker uitvoeren zonder iets aan te passen.", correct: false, feedback: "Herhalen zonder de oorzaak aan te pakken lost het probleem niet op." }
+            ]
+        },
+        {
+            title: "Stroomstoring tijdens tentamenweek",
+            situation: "Een onderwijsgebouw kampt met een langdurige stroomstoring vlak voor de start van digitale tentamens.",
+            question: "Welk begrip uit de herstelcurve bepaalt hoe snel een uitwijklocatie operationeel moet zijn?",
+            options: [
+                { text: "Herstel beoogd (RTO) en Herstel noodzakelijk (MTPD).", correct: true, feedback: "Juist! Deze tijdslimieten geven aan wanneer de tentamenafname hervat moet zijn voordat de impact onacceptabel wordt." },
+                { text: "Alleen het Herstelpunt (RPO).", correct: false, feedback: "RPO gaat over maximaal acceptabel gegevensverlies, niet over de hersteltijd van het proces." },
+                { text: "De 3e verdedigingslinie (Interne Audit).", correct: false, feedback: "Interne Audit toetst achteraf onafhankelijk de opzet en werking, maar stuurt niet de directe uitwijk." }
+            ]
+        },
+        {
+            title: "Rollen binnen Three Lines",
+            situation: "Een opleidingsteam twijfelt wie verantwoordelijk is voor het opstellen van hun eigen continuïteitsplan.",
+            question: "Wie is volgens het Three Lines-model primair eigenaar?",
+            options: [
+                { text: "De 1e lijn (lijnmanagement en uitvoering van de opleiding).", correct: true, feedback: "Correct! De 1e lijn is eigenaar van processen en risico's; de 2e lijn adviseert en ondersteunt." },
+                { text: "De 3e lijn (Interne Audit).", correct: false, feedback: "Interne Audit moet onafhankelijk blijven en stelt geen operationele plannen op." },
+                { text: "De externe toezichthouder.", correct: false, feedback: "De externe toezichthouder houdt toezicht, maar beheert geen interne continuïteitsplannen." }
+            ]
+        },
+        {
+            title: "Ransomware en back-ups",
+            situation: "Na een cyberincident blijkt dat de laatste bruikbare back-up van 6 uur geleden is, terwijl de RPO op 4 uur stond.",
+            question: "Wat betekent dit voor het herstel?",
+            options: [
+                { text: "Het maximaal acceptabele gegevensverlies (RPO) is met 2 uur overschreden.", correct: true, feedback: "Juist. Er gaan 6 uur aan wijzigingen verloren, terwijl maximaal 4 uur acceptabel was bevonden." },
+                { text: "Er is helemaal geen gegevensverlies opgetreden.", correct: false, feedback: "Alle mutaties tussen 6 uur geleden en het incident zijn niet meegenomen in de back-up." },
+                { text: "Dit valt volledig binnen de afgesproken norm.", correct: false, feedback: "6 uur verlies is groter dan de norm van 4 uur (RPO)." }
+            ]
+        },
+        {
+            title: "Keuze tussen dure uitwijkoplossingen",
+            situation: "Er zijn twee opties om een kritiek roosterproces te beschermen: een volledig dubbel systeem of een handmatige noodprocedure.",
+            question: "Welk onderdeel uit het BCM-kader helpt om deze afweging onderbouwd te maken?",
+            options: [
+                { text: "3. Businesscase en batenlogica.", correct: true, feedback: "Helemaal goed! Hiermee weeg je kosten en opbrengsten van continuïteitsmaatregelen transparant tegen elkaar af." },
+                { text: "Alleen het oefenprogramma (8.5).", correct: false, feedback: "Het oefenprogramma test gekozen oplossingen, maar onderbouwt vooraf niet de investeringskeuze." },
+                { text: "De randvoorwaarden (clausule 4).", correct: false, feedback: "Clausule 4 gaat over scope, rollen en commitment voorafgaand aan de BIA." }
             ]
         }
     ];
@@ -1576,14 +2034,14 @@ document.addEventListener("DOMContentLoaded", () => {
     scenarioOverlay.overlay.addEventListener("click", event => { if (event.target === scenarioOverlay.overlay) scenarioOverlay.overlay.classList.remove("active"); });
     $("#jsScenarioBtn").addEventListener("click", startScenarios);
 
-    // Begrippenlijst: gebruikt dezelfde uitlegdatabase als de bestaande klikbare infographic.
+    // Begrippenlijst
     function openGlossary() {
         closeAllOverlays();
         const box = glossaryOverlay.box;
         box.innerHTML = `
             <h2>Begrippenlijst</h2>
             <p class="js-feature-intro">Zoek een BCM-begrip en open direct de bijbehorende uitleg.</p>
-            <input class="js-feature-search" id="jsGlossarySearch" type="search" placeholder="Zoek bijvoorbeeld BIA of herstelpunt..." aria-label="Zoek in begrippenlijst">
+            <input class="js-feature-search" id="jsGlossarySearch" type="search" placeholder="Zoek bijvoorbeeld BIA, Three Lines of herstelpunt..." aria-label="Zoek in begrippenlijst">
             <div class="js-results" id="jsGlossaryResults"></div>
             <small class="js-feature-muted">De begrippen komen uit de interactieve onderdelen van deze pagina.</small>`;
         const input = $("#jsGlossarySearch", box);
@@ -1622,7 +2080,7 @@ document.addEventListener("DOMContentLoaded", () => {
     glossaryOverlay.overlay.addEventListener("click", event => { if (event.target === glossaryOverlay.overlay) glossaryOverlay.overlay.classList.remove("active"); });
     $("#jsGlossaryBtn").addEventListener("click", openGlossary);
 
-    // Vergelijker: laat zien hoe de bestaande BCM-onderdelen elkaar aanvullen.
+    // Vergelijker
     function openFrameworkComparison() {
         closeAllOverlays();
         const box = compareOverlay.box;
@@ -1630,17 +2088,17 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2>BCM-onderdelen vergelijken</h2>
             <p class="js-feature-intro">De onderdelen hebben elk een eigen functie. Samen helpen ze de organisatie voorbereid te blijven op verstoringen.</p>
             <div class="js-feature-grid">
-                <div class="js-feature-card"><h3>BCM-kader</h3><p>Legt beleid, rollen, maatregelen en kwaliteitsbewaking vast. Het geeft richting en bestuurlijke verankering.</p></div>
+                <div class="js-feature-card"><h3>Three Lines & GRCA</h3><p>Verankert eigenaarschap (1e lijn), kaderstelling en advies (2e lijn) en onafhankelijke audit (3e lijn).</p></div>
+                <div class="js-feature-card"><h3>BCM-kader</h3><p>Legt beleid, BIA, businesscase, maatregelen en kwaliteitsbewaking vast.</p></div>
                 <div class="js-feature-card"><h3>PDCA-cyclus</h3><p>Plan, Do, Check en Act. Zorgt dat BCM wordt uitgevoerd, geëvalueerd en steeds verbeterd.</p></div>
                 <div class="js-feature-card"><h3>Business Impact Analyse</h3><p>Bepaalt welke activiteiten kritiek zijn, wat de gevolgen van uitval zijn en welke herstelbehoeften bestaan.</p></div>
-                <div class="js-feature-card"><h3>BCM-levenscyclus</h3><p>Verbindt analyse, strategie, plannen, oefenen en verbeteren tot een doorlopende aanpak.</p></div>
             </div>
             <h3 style="margin-top:18px">In één oogopslag</h3>
             <div style="overflow-x:auto"><table class="js-feature-table"><thead><tr><th>Onderdeel</th><th>Hoofdvraag</th><th>Resultaat</th></tr></thead><tbody>
-                <tr><td>BCM-kader</td><td>Wie is verantwoordelijk en welke afspraken gelden?</td><td>Beleid, rollen en beheersmaatregelen</td></tr>
+                <tr><td>Three Lines</td><td>Wie stuurt, voert uit en controleert?</td><td>Duidelijke rolverdeling en governance</td></tr>
+                <tr><td>BCM-kader</td><td>Welke afspraken en maatregelen gelden?</td><td>Beleid, businesscase en beheersmaatregelen</td></tr>
                 <tr><td>PDCA</td><td>Hoe houden we BCM effectief?</td><td>Evaluatie en continue verbetering</td></tr>
-                <tr><td>BIA</td><td>Wat is kritiek en hoe lang mag uitval duren?</td><td>Prioriteiten en herstelbehoeften</td></tr>
-                <tr><td>Levenscyclus</td><td>Welke stappen doorlopen we structureel?</td><td>Een samenhangend BCM-programma</td></tr>
+                <tr><td>BIA</td><td>Wat is kritiek en hoe lang mag uitval duren?</td><td>Prioriteiten, RPO, RTO en MTPD</td></tr>
             </tbody></table></div>
             <div class="js-feature-actions"><button type="button" class="js-btn ghost" id="jsCompareClose">Sluiten</button></div>`;
         $("#jsCompareClose", box).addEventListener("click", () => compareOverlay.overlay.classList.remove("active"));
@@ -1649,12 +2107,14 @@ document.addEventListener("DOMContentLoaded", () => {
     compareOverlay.overlay.addEventListener("click", event => { if (event.target === compareOverlay.overlay) compareOverlay.overlay.classList.remove("active"); });
     $("#jsCompareBtn").addEventListener("click", openFrameworkComparison);
 
-    // Persoonlijk leerbewijs op basis van de bestaande bekeken begrippen en BIA-checklist.
+    // Persoonlijk leerbewijs
     function openLearningReport() {
         closeAllOverlays();
         const currentSeen = store.get("bcm_seen", []).filter(key => explanations[key]);
         const biaCompleted = store.get("bcm_bia_done", []);
         const scenarioResult = store.get("bcm_scenario_score", null);
+        const quizBest = store.get("bcm_quiz_best", null);
+        const matchBest = store.get("bcm_match_best", null);
         const seenPercent = Math.round(currentSeen.length / total * 100);
         const biaTotal = $$(".bia-step").length;
         const biaPercent = biaTotal ? Math.round(biaCompleted.length / biaTotal * 100) : 0;
@@ -1664,11 +2124,13 @@ document.addEventListener("DOMContentLoaded", () => {
             <p class="js-feature-intro">Een persoonlijk overzicht van je voortgang op dit apparaat. Je gegevens worden lokaal in je browser bewaard.</p>
             <div class="js-feature-grid">
                 <div class="js-feature-stat"><strong>${currentSeen.length}/${total}</strong><span>Begrippen ontdekt (${seenPercent}%)</span></div>
+                <div class="js-feature-stat"><strong>${mastered.size}/${total}</strong><span>Flashcards beheerst</span></div>
                 <div class="js-feature-stat"><strong>${biaCompleted.length}/${biaTotal || 0}</strong><span>BIA-stappen afgerond (${biaPercent}%)</span></div>
+                <div class="js-feature-stat"><strong>${quizBest !== null ? `${quizBest}%` : "—"}</strong><span>Hoogste quizscore</span></div>
                 <div class="js-feature-stat"><strong>${scenarioResult ? `${scenarioResult.score}/${scenarioResult.total}` : "—"}</strong><span>Laatste scenarioresultaat</span></div>
+                <div class="js-feature-stat"><strong>${matchBest !== null ? `${matchBest}s` : "—"}</strong><span>Snelste koppelspel</span></div>
             </div>
             <div class="js-feature-card"><h3>Wat heb je al ontdekt?</h3><p>${currentSeen.length ? currentSeen.map(key => explanations[key].title).join(" · ") : "Je hebt nog geen begrippen geopend. Klik op onderdelen in de infographic om te beginnen."}</p></div>
-            <div class="js-feature-card"><h3>Volgende stap</h3><p>${seenPercent < 100 ? "Ontdek de begrippen die je nog niet hebt geopend." : biaPercent < 100 ? "Rond de resterende BIA-stappen af." : !scenarioResult ? "Test je kennis met de risicoscenario's." : "Mooi werk! Blijf de kennis toepassen en herhalen."}</p></div>
             <div class="js-feature-actions"><button type="button" class="js-btn" id="jsExportLearning">Exporteer leerbewijs</button><button type="button" class="js-btn ghost" id="jsLearningClose">Sluiten</button></div>
             <p class="js-feature-muted">Let op: dit is een persoonlijk voortgangsoverzicht, geen officieel certificaat of bewijs van formele toetsing.</p>`;
         $("#jsLearningClose", box).addEventListener("click", () => learningOverlay.overlay.classList.remove("active"));
@@ -1678,9 +2140,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 exportdatum: new Date().toLocaleString("nl-NL"),
                 ontdekteBegrippen: currentSeen.map(key => explanations[key].title),
                 totaalBegrippen: total,
+                flashcardsBeheerst: [...mastered].map(key => explanations[key].title),
                 biaStappenAfgerond: biaCompleted,
                 totaalBiaStappen: biaTotal,
+                hoogsteQuizscoreProcent: quizBest,
+                snelsteKoppelspelSeconden: matchBest,
                 laatsteScenarioresultaat: scenarioResult,
+                eigenNotities: store.get("bcm_user_notes", ""),
                 opmerking: "Persoonlijk voortgangsoverzicht; geen officieel certificaat."
             };
             const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json;charset=utf-8" });
@@ -1699,7 +2165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     learningOverlay.overlay.addEventListener("click", event => { if (event.target === learningOverlay.overlay) learningOverlay.overlay.classList.remove("active"); });
     $("#jsLearningBtn").addEventListener("click", openLearningReport);
 
-    // Toegankelijkheid: grotere tekst, hoog contrast en minder beweging.
+    // Toegankelijkheid
     const accessSettings = store.get("bcm_accessibility", { text: "normal", contrast: false, motion: false });
     function applyAccessibility() {
         document.documentElement.classList.toggle("js-large-text", accessSettings.text === "large");
@@ -1741,4 +2207,18 @@ document.addEventListener("DOMContentLoaded", () => {
     accessOverlay.overlay.addEventListener("click", event => { if (event.target === accessOverlay.overlay) accessOverlay.overlay.classList.remove("active"); });
     $("#jsAccessBtn").addEventListener("click", openAccessibility);
     applyAccessibility();
+
+
+    // ==========================================
+    // 23. STARTEN
+    // ==========================================
+
+    updateProgress();
+
+    const hashKey = decodeURIComponent(location.hash.replace("#", ""));
+    if (hashKey && explanations[hashKey]) {
+        setTimeout(() => openInfo(hashKey), 400);
+    } else {
+        showToast("Welkom! Druk op ? voor alle sneltoetsen en leertools.", 3200);
+    }
 });
